@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="MediCare AI"/>
+<meta name="theme-color" content="#22d3ee"/>
+<title>MediCare AI</title>
+<link rel="manifest" href="data:application/manifest+json,%7B%0A%20%20%22name%22%3A%20%22MediCare%20AI%22%2C%0A%20%20%22short_name%22%3A%20%22MediCare%20AI%22%2C%0A%20%20%22description%22%3A%20%22Akilli%20Saglik%20Asistani%20-%20Ilac%20takibi%2C%20kan%20sekeri%2C%20AI%20doktor%22%2C%0A%20%20%22start_url%22%3A%20%22.%2FMediCareAI.html%22%2C%0A%20%20%22scope%22%3A%20%22.%2F%22%2C%0A%20%20%22display%22%3A%20%22standalone%22%2C%0A%20%20%22background_color%22%3A%20%22%23050d1a%22%2C%0A%20%20%22theme_color%22%3A%20%22%2322d3ee%22%2C%0A%20%20%22orientation%22%3A%20%22portrait%22%2C%0A%20%20%22lang%22%3A%20%22tr%22%2C%0A%20%20%22icons%22%3A%20%5B%0A%20%20%20%20%7B%22src%22%3A%20%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%253E%253Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2720%27%20fill%3D%27%2523050d1a%27%2F%253E%253Ctext%20y%3D%27.9em%27%20font-size%3D%2780%27%253E%25F0%259F%258F%25A5%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%20%22sizes%22%3A%20%22192x192%22%2C%20%22type%22%3A%20%22image%2Fsvg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%20maskable%22%7D%2C%0A%20%20%20%20%7B%22src%22%3A%20%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%253E%253Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2720%27%20fill%3D%27%2523050d1a%27%2F%253E%253Ctext%20y%3D%27.9em%27%20font-size%3D%2780%27%253E%25F0%259F%258F%25A5%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%20%22sizes%22%3A%20%22512x512%22%2C%20%22type%22%3A%20%22image%2Fsvg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%20maskable%22%7D%0A%20%20%5D%2C%0A%20%20%22categories%22%3A%20%5B%22health%22%2C%20%22medical%22%2C%20%22lifestyle%22%5D%2C%0A%20%20%22screenshots%22%3A%20%5B%5D%0A%7D"/>
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23050d1a'/%3E%3Ctext y='.9em' font-size='80'%3E%F0%9F%8F%A5%3C/text%3E%3C/svg%3E"/>
+<meta name="description" content="Akilli Saglik Asistani - Ilac takibi, kan sekeri, AI doktor"/>
+<meta name="application-name" content="MediCare AI"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#050d1a;overflow:hidden;transition:background 0.3s}
+#root{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch}
+input,button,textarea,select{font-family:inherit}
+::-webkit-scrollbar{display:none}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+</style>
+</head>
+<body>
+<div id="root"><div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;background:#050d1a;font-family:system-ui,sans-serif;text-align:center;gap:16px;padding:24px"><div style="font-size:52px;filter:drop-shadow(0 0 20px rgba(34,211,238,0.5))">&#127973;</div><div style="font-size:26px;font-weight:900"><span style="color:#22d3ee">MediCare</span><span style="color:#e8f4ff"> AI</span></div><div style="font-size:11px;color:#4a7099;margin-top:-4px">Akilli Saglik Asistaniniz</div><div style="width:240px;height:5px;background:#1a3558;border-radius:3px;overflow:hidden"><div id="pb" style="height:100%;background:linear-gradient(90deg,#22d3ee,#3b82f6);border-radius:3px;width:10%;transition:width 0.4s ease"></div></div><div id="le" style="display:none;color:#f87171;font-size:11px;background:#f871711a;border:1px solid #f8717155;border-radius:14px;padding:12px 16px;max-width:300px;line-height:1.9;text-align:left"></div></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.production.min.js'"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.production.min.js'"></script>
+<script>document.getElementById('pb').style.width='50%';</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/@babel/standalone@7.23.2/babel.min.js'"></script>
+<script>document.getElementById('pb').style.width='80%';</script>
+
+<script type="text/babel" data-presets="react">
+const {useState,useEffect,useRef,useCallback}=React;
+
+
+// ─── RENK PALETİ (MediCare AI - Mavi & Turkuaz) ──
+const DARK_THEME = {
+  bg:"#050d1a", card:"#0a1628", card2:"#0f2040", border:"#1a3558", faint:"#0d1e36",
+  accent:"#22d3ee", accentDim:"#22d3ee18",
+  accent2:"#3b82f6", accent2Dim:"#3b82f618",
+  danger:"#f87171", dangerDim:"#f871711a",
+  warn:"#fbbf24", warnDim:"#fbbf241a",
+  info:"#60a5fa", infoDim:"#60a5fa1a",
+  success:"#34d399", successDim:"#34d3991a",
+  purple:"#818cf8", purpleDim:"#818cf81a",
+  pink:"#f472b6", pinkDim:"#f472b61a",
+  text:"#e8f4ff", muted:"#4a7099", mutedLight:"#7aa8cc",
+  gradMain:"linear-gradient(135deg,#22d3ee,#3b82f6)",
+  shadow:"0 4px 20px rgba(34,211,238,0.1)",
+};
+const LIGHT_THEME = {
+  bg:"#f0f7ff", card:"#ffffff", card2:"#e8f4ff", border:"#bfdbfe", faint:"#dbeafe",
+  accent:"#0891b2", accentDim:"#0891b215",
+  accent2:"#1d4ed8", accent2Dim:"#1d4ed815",
+  danger:"#ef4444", dangerDim:"#ef44441a",
+  warn:"#f59e0b", warnDim:"#f59e0b1a",
+  info:"#3b82f6", infoDim:"#3b82f61a",
+  success:"#10b981", successDim:"#10b9811a",
+  purple:"#6366f1", purpleDim:"#6366f115",
+  pink:"#ec4899", pinkDim:"#ec48991a",
+  text:"#0c1a2e", muted:"#64748b", mutedLight:"#94a3b8",
+  gradMain:"linear-gradient(135deg,#0891b2,#1d4ed8)",
+  shadow:"0 4px 20px rgba(8,145,178,0.08)",
+};
+// C = global default (dark), gets swapped on theme change
+const C = {...DARK_THEME};
+const APP_NAME = "MediCare AI";
+const APP_TAGLINE = "Akilli Saglik Asistaniniz";
+
+const TABS = [
+  {id:"home",   icon:"🏠", label:"Ana Sayfa"},
+  {id:"glucose",icon:"🩸", label:"Seker"},
+  {id:"meds",   icon:"💊", label:"Ilaclar"},
+  {id:"doctor", icon:"🤖", label:"Doktorum"},
+  {id:"emergency",icon:"🚨",label:"Acil"},
+];
+
+// ─── HELPERS ──────────────────────────────────
+const _store = {};
+const _ls = { getItem:k=>_store[k]??null, setItem:(k,v)=>{_store[k]=v;} };
+// ─── VARSAYILAN VERİ ────────────────────────────
+const DEMO = {
+  profile:{name:"",age:"",bloodType:"A+",weight:"",height:""},
+  diseases:[],medications:[],glucoseLog:[],emergencyContacts:[],
+  nearbyHospitals:[
+    {name:"Acibaden Hastanesi",address:"Ataturk Cad. No:12",phone:"02121234567",dist:"0.8 km",emergency:true},
+    {name:"Devlet Hastanesi",address:"Cumhuriyet Bul. No:45",phone:"08504555500",dist:"1.2 km",emergency:true},
+  ],
+  nearbyPharmacies:[
+    {name:"Saglik Eczanesi",address:"Merkez Mah. No:3",phone:"02121112233",dist:"0.3 km",open247:true},
+    {name:"Nobetci Eczane",address:"Baris Mah. No:22",phone:"02127778899",dist:"1.1 km",open247:true},
+  ],
+  prescriptions:[],appointments:[],doctorNotes:[],setupDone:false,
+};
+
+
+function loadData(){
+  try{const s=_ls.getItem("st_v3");if(s){const d=JSON.parse(s);if(d&&d.setupDone)return d;}}catch(e){}
+  return {...DEMO};
+}
+function saveData(d){try{_ls.setItem("st_v3",JSON.stringify(d));}catch(e){}}
+
+function daysUntil(ds){if(!ds)return null;const t=new Date(ds),n=new Date();n.setHours(0,0,0,0);t.setHours(0,0,0,0);return Math.round((t-n)/86400000);}
+function addMonths(ds,m){if(!ds)return"";const d=new Date(ds);d.setMonth(d.getMonth()+m);return d.toISOString().slice(0,10);}
+function fmt(ds){if(!ds)return"—";return new Date(ds).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"});}
+function calcDays(med){const n=(med.times||[]).length;if(!n||!med.stock)return null;return Math.floor(med.stock/n);}
+
+function analyzeGlucose(v,meal){
+  if(meal==="açken"){
+    if(v<70)return{status:"HİPO",label:"Tehlikeli Düşük",color:C.danger,alert:true,advice:"Hemen şeker veya meyve suyu tüketin!"};
+    if(v<=99)return{status:"NORMAL",label:"Normal",color:C.accent,alert:false,advice:"Açlık kan şekeriniz ideal."};
+    if(v<=125)return{status:"SINIR",label:"Sınırda",color:C.warn,alert:false,advice:"Karbonhidrat alımını azaltın."};
+    if(v<=180)return{status:"YÜKSEK",label:"Yüksek",color:C.warn,alert:false,advice:"İlaçlarınızı kontrol edin."};
+    return{status:"KRİTİK",label:"Kritik Yüksek",color:C.danger,alert:true,advice:"Acilen doktorunuzu arayın!"};
+  }else{
+    if(v<70)return{status:"HİPO",label:"Tehlikeli Düşük",color:C.danger,alert:true,advice:"Hemen şeker tüketin!"};
+    if(v<=140)return{status:"NORMAL",label:"Normal",color:C.accent,alert:false,advice:"Tokluk değeriniz iyi."};
+    if(v<=180)return{status:"YÜKSEK",label:"Yüksek",color:C.warn,alert:false,advice:"Öğünde karbonhidrat fazla."};
+    return{status:"KRİTİK",label:"Kritik",color:C.danger,alert:true,advice:"Acilen doktorunuzu arayın!"};
+  }
+}
+function getHbA1c(r){if(!r.length)return"—";const a=r.reduce((s,x)=>s+x.value,0)/r.length;return((a+46.7)/28.7).toFixed(1)+"%";}
+function getTIR(r){if(!r.length)return 0;return Math.round(r.filter(x=>x.value>=70&&x.value<=180).length/r.length*100);}
+
+function getMedSlots(meds){
+  const now=new Date(),td=now.toISOString().slice(0,10),nm=now.getHours()*60+now.getMinutes();
+  return meds.flatMap(med=>(med.times||[]).map(t=>{
+    const[h,m]=t.split(":").map(Number),sl=h*60+m,tk=`${td}_${t}`,taken=(med.taken||[]).includes(tk),diff=nm-sl;
+    const status=taken?"taken":diff<-1?"upcoming":diff<=1?"due_now":diff<=60?"missed_recent":"missed";
+    return{med,time:t,takenKey:tk,taken,status,slotMin:sl};
+  })).sort((a,b)=>a.slotMin-b.slotMin);
+}
+
+// ─── AUDIO ────────────────────────────────────
+let aCtx=null;
+function getA(){if(!aCtx&&typeof window!=="undefined"&&(window.AudioContext||window.webkitAudioContext))aCtx=new(window.AudioContext||window.webkitAudioContext)();return aCtx;}
+function resumeA(){const a=getA();if(a&&a.state==="suspended")a.resume();}
+function beep(f,d,t="sine",v=0.4,dl=0){const a=getA();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.type=t;o.frequency.value=f;g.gain.setValueAtTime(0,a.currentTime+dl);g.gain.linearRampToValueAtTime(v,a.currentTime+dl+0.01);g.gain.exponentialRampToValueAtTime(0.001,a.currentTime+dl+d);o.start(a.currentTime+dl);o.stop(a.currentTime+dl+d+0.05);}
+function playOk(){resumeA();beep(660,.12,"sine",.3);beep(880,.18,"sine",.3,.13);}
+function playAlert(){resumeA();[0,.35,.7].forEach(d=>beep(880,.25,"sine",.45,d));}
+function playCrit(){resumeA();[0,.15,.3,.5,.65,.8].forEach(d=>beep(d<.4?1400:880,.13,"sawtooth",.5,d));}
+
+function speak(txt){
+  if(!window.speechSynthesis)return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(txt);u.lang="tr-TR";u.rate=0.9;
+  const v=window.speechSynthesis.getVoices();const tr=v.find(x=>x.lang.startsWith("tr"))||v[0];if(tr)u.voice=tr;
+  window.speechSynthesis.speak(u);
+}
+
+// ─── UI ATOMS ─────────────────────────────────
+function Badge({text,color}){return <span style={{background:`${color}22`,color,border:`1px solid ${color}44`,borderRadius:20,padding:"2px 8px",fontSize:10,fontWeight:700}}>{text}</span>;}
+function Card({children,style={},danger,warn}){
+  return <div style={{background:danger?`${C.danger}0d`:warn?`${C.warn}0d`:C.card,border:`1px solid ${danger?C.danger:warn?C.warn:C.border}`,borderRadius:16,padding:"14px",marginBottom:10,...style}}>{children}</div>;
+}
+function Btn({children,onClick,color=C.accent,outline,small,disabled,style={}}){
+  return <button onClick={onClick} disabled={disabled} style={{background:outline?"transparent":disabled?"#1e304d":color,border:`2px solid ${disabled?C.faint:color}`,color:outline?color:disabled?C.muted:"#000",borderRadius:10,padding:small?"7px 13px":"12px 18px",fontSize:small?11:13,fontWeight:800,cursor:disabled?"not-allowed":"pointer",opacity:disabled?.5:1,...style}}>{children}</button>;
+}
+function Inp({label,value,onChange,placeholder,type="text",required}){
+  return <div style={{marginBottom:10}}>
+    <div style={{fontSize:11,color:C.muted,marginBottom:4}}>{label}{required&&<span style={{color:C.danger}}> *</span>}</div>
+    <input value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} type={type}
+      style={{width:"100%",background:C.bg,border:`1px solid ${value?C.accent:C.border}`,borderRadius:9,padding:"10px 12px",color:C.text,fontSize:13,outline:"none",boxSizing:"border-box"}}/>
+  </div>;
+}
+
+// ─── HOME ─────────────────────────────────────
+function HomeTab({data,setData,setTab}){
+  const latest=data.glucoseLog[data.glucoseLog.length-1];
+  const an=latest?analyzeGlucose(latest.value,latest.meal):null;
+  const slots=getMedSlots(data.medications);
+  const sc={taken:C.accent,upcoming:C.muted,due_now:C.warn,missed_recent:C.danger,missed:C.danger};
+  const sl={taken:"✓ Alındı",upcoming:"Bekliyor",due_now:"⚡ Şimdi!",missed_recent:"⚠ Atlandı",missed:"🔴 Atlandı"};
+  const apptAlerts=data.doctorNotes.filter(n=>{const d=daysUntil(n.controlDate);return d!==null&&d>=0&&d<=7;});
+  const critStock=data.medications.filter(m=>{const d=calcDays(m);return d!==null&&d<=7;});
+
+  return <div style={{padding:"0 14px 24px"}}>
+    {an?.alert&&<div style={{background:C.dangerDim,border:`1px solid ${C.danger}`,borderRadius:12,padding:"12px 14px",marginBottom:12,display:"flex",gap:10}}>
+      <span style={{fontSize:20}}>🚨</span>
+      <div><div style={{fontSize:13,fontWeight:800,color:C.danger}}>{an.label}</div><div style={{fontSize:11,color:C.muted,marginTop:2}}>{an.advice}</div><Btn small onClick={()=>setTab("emergency")} color={C.danger} style={{marginTop:8}}>Acil →</Btn></div>
+    </div>}
+
+    {/* Profile */}
+    <div style={{display:"flex",gap:12,alignItems:"center",marginBottom:12,background:C.card2,borderRadius:14,padding:"12px 14px"}}>
+      <div style={{width:42,height:42,borderRadius:"50%",background:`linear-gradient(135deg,${C.accent},${C.purple})`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:20,flexShrink:0}}>👤</div>
+      <div style={{flex:1}}>
+        <div style={{fontSize:14,fontWeight:800,color:C.text}}>{data.profile.name}</div>
+        <div style={{fontSize:11,color:C.muted}}>{data.profile.age} yaş · {data.profile.bloodType} · {data.profile.weight}kg</div>
+      </div>
+      <div style={{display:"flex",flexDirection:"column",gap:3}}>{data.diseases.slice(0,2).map(d=> <Badge key={d.id} text={d.name.split(" ")[0]} color={d.color}/>)}</div>
+    </div>
+
+    {/* Gauge */}
+    {latest?<Card style={{textAlign:"center",padding:"18px 14px"}}>
+      <div style={{fontSize:11,color:C.muted,marginBottom:10}}>Son Ölçüm · {latest.time} · {latest.meal}</div>
+      {(()=>{const r=72,circ=2*Math.PI*r,min=40,max=350,pct=Math.min(Math.max((latest.value-min)/(max-min),0),1),dash=pct*circ*0.75;
+        return <><svg width={160} height={160} viewBox="0 0 180 180" style={{overflow:"visible"}}>
+          <circle cx={90} cy={90} r={r} fill="none" stroke={C.faint} strokeWidth={10} strokeDasharray={`${circ*.75} ${circ*.25}`} strokeDashoffset={-(circ*.125)} transform="rotate(135 90 90)"/>
+          <circle cx={90} cy={90} r={r} fill="none" stroke={an.color} strokeWidth={10} strokeDasharray={`${dash} ${circ-dash}`} strokeDashoffset={-(circ*.125)} strokeLinecap="round" transform="rotate(135 90 90)" style={{filter:`drop-shadow(0 0 6px ${an.color})`}}/>
+        </svg>
+        <div style={{marginTop:-120,paddingBottom:24,textAlign:"center"}}>
+          <div style={{fontSize:36,fontWeight:900,color:an.color,lineHeight:1}}>{latest.value}</div>
+          <div style={{fontSize:10,color:C.muted}}>mg/dL</div>
+          <Badge text={an.status} color={an.color}/>
+        </div></>;
+      })()}
+      <div style={{background:C.card2,borderRadius:10,padding:"8px 12px",fontSize:11,color:C.muted,marginTop:8}}>{an.advice}</div>
+    </Card>:<Card style={{textAlign:"center",padding:24}}>
+      <div style={{fontSize:30,marginBottom:6}}>🩸</div>
+      <div style={{fontSize:12,color:C.muted}}>Henüz ölçüm yok</div>
+      <Btn small onClick={()=>setTab("glucose")} style={{marginTop:10}}>Ölçüm Ekle</Btn>
+    </Card>}
+
+    {/* Stats */}
+    <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8,marginBottom:12}}>
+      {[{l:"HbA1c",v:getHbA1c(data.glucoseLog),c:C.accent},{l:"TIR",v:getTIR(data.glucoseLog)+"%",c:C.info},{l:"Ölçüm",v:data.glucoseLog.length,c:C.purple}].map(s=>(
+        <div key={s.l} style={{background:C.card,border:`1px solid ${C.border}`,borderRadius:12,padding:"12px 8px",textAlign:"center"}}>
+          <div style={{fontSize:18,fontWeight:900,color:s.c}}>{s.v}</div>
+          <div style={{fontSize:9,color:C.muted,marginTop:2}}>{s.l}</div>
+        </div>
+      ))}
+    </div>
+
+    {/* Quick alerts */}
+    {(apptAlerts.length>0||critStock.length>0)&&<Card warn style={{marginBottom:12}}>
+      <div style={{fontSize:12,fontWeight:800,color:C.warn,marginBottom:8}}>📋 Uyarılar</div>
+      {apptAlerts.map(n=>{const d=daysUntil(n.controlDate);return <div key={n.id} style={{fontSize:11,color:C.text,marginBottom:4}}>📅 <strong>Dr. {n.doctor}</strong> — {d===0?"Bugün!":`${d} gün kaldı`}</div>;})}
+      {critStock.map(m=> <div key={m.id} style={{fontSize:11,color:C.text,marginBottom:4}}>💊 <strong>{m.name}</strong>{m.disease&&<span style={{color:m.color}}> ({m.disease})</span>} — {calcDays(m)} gün kaldı</div>)}
+      <button onClick={()=>setTab("recete")} style={{marginTop:4,background:"transparent",border:`1px solid ${C.warn}`,borderRadius:8,padding:"5px 12px",color:C.warn,fontSize:11,fontWeight:700,cursor:"pointer"}}>Reçete Ekranına Git →</button>
+    </Card>}
+
+    {/* Med timeline */}
+    <Card>
+      <div style={{fontSize:13,fontWeight:800,color:C.text,marginBottom:10}}>⏰ İlaç Takvimi</div>
+      {slots.map(s=> <div key={s.takenKey} style={{display:"flex",alignItems:"center",gap:10,padding:"8px",marginBottom:4,borderRadius:10,background:s.status==="due_now"?`${C.warn}10`:s.status.startsWith("missed")?`${C.danger}08`:"transparent",border:["due_now","missed_recent","missed"].includes(s.status)?`1px solid ${sc[s.status]}33`:"none"}}>
+        <div style={{width:34,height:34,borderRadius:9,background:`${s.med.color}20`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:16}}>💊</div>
+        <div style={{flex:1}}>
+          <div style={{fontSize:12,fontWeight:700,color:C.text,display:"flex",gap:5,alignItems:"center",flexWrap:"wrap"}}>
+            {s.med.name}
+            {s.med.disease&&<span style={{background:`${s.med.color}18`,color:s.med.color,borderRadius:4,padding:"1px 5px",fontSize:9,fontWeight:800}}>{s.med.disease}</span>}
+          </div>
+          <div style={{fontSize:10,color:C.muted}}>⏰ {s.time} · {s.med.dose}</div>
+        </div>
+        <Badge text={sl[s.status]} color={sc[s.status]}/>
+      </div>)}
+    </Card>
+  </div>;
+}
+
+// ─── GLUCOSE ──────────────────────────────────
+function GlucoseTab({data,setData}){
+  const[val,setVal]=useState("");
+  const[meal,setMeal]=useState("açken");
+  const[note,setNote]=useState("");
+  const[show,setShow]=useState(false);
+  const[alert,setAlert]=useState(null);
+  const log=[...data.glucoseLog].reverse();
+  const preview=val&&parseInt(val)>=20?analyzeGlucose(parseInt(val),meal):null;
+
+  const add=()=>{
+    const v=parseInt(val);if(!v||v<20||v>600)return;
+    const now=new Date(),time=`${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`,date=now.toISOString().slice(0,10);
+    const an=analyzeGlucose(v,meal);
+    const updated={...data,glucoseLog:[...data.glucoseLog,{id:Date.now(),value:v,time,date,meal,note}]};
+    setData(updated);saveData(updated);setVal("");setNote("");setShow(false);
+    if(an.alert){playCrit();speak(`Dikkat! Kan şekeriniz ${v} mg/dL. ${an.advice}`);setAlert(an);}
+    else{playOk();speak(`Kan şekeri ${v} mg/dL. Durum: ${an.label}`);}
+  };
+
+  return <div style={{padding:"0 14px 24px"}}>
+    {alert&&<div style={{background:C.dangerDim,border:`1px solid ${C.danger}`,borderRadius:12,padding:"12px 14px",marginBottom:12}}>
+      <div style={{fontSize:13,fontWeight:800,color:C.danger}}>🚨 {alert.label}</div>
+      <div style={{fontSize:11,color:C.muted,marginTop:4,lineHeight:1.5}}>{alert.advice}</div>
+      <Btn small onClick={()=>setAlert(null)} color={C.danger} outline style={{marginTop:8}}>Tamam</Btn>
+    </div>}
+    <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8,marginBottom:12}}>
+      {[{l:"En Düşük",v:data.glucoseLog.length?Math.min(...data.glucoseLog.map(r=>r.value)):"—",c:C.info},
+        {l:"En Yüksek",v:data.glucoseLog.length?Math.max(...data.glucoseLog.map(r=>r.value)):"—",c:C.danger}].map(s=>(
+        <div key={s.l} style={{background:C.card,border:`1px solid ${C.border}`,borderRadius:12,padding:"12px",textAlign:"center"}}>
+          <div style={{fontSize:26,fontWeight:900,color:s.c}}>{s.v}</div>
+          <div style={{fontSize:10,color:C.muted}}>{s.l} mg/dL</div>
+        </div>
+      ))}
+    </div>
+    {show?<Card>
+      <div style={{fontSize:13,fontWeight:800,color:C.text,marginBottom:12}}>Yeni Ölçüm</div>
+      <input value={val} onChange={e=>setVal(e.target.value)} type="number" placeholder="mg/dL"
+        style={{width:"100%",background:C.bg,border:`1px solid ${preview?preview.color:C.border}`,borderRadius:10,padding:"12px",color:C.text,fontSize:20,fontWeight:900,outline:"none",boxSizing:"border-box",marginBottom:8}}/>
+      <div style={{display:"flex",gap:8,marginBottom:8}}>
+        {["açken","tokluk"].map(m=> <button key={m} onClick={()=>setMeal(m)} style={{flex:1,padding:"9px",borderRadius:9,border:`2px solid ${meal===m?C.accent:C.border}`,background:meal===m?C.accentDim:"transparent",color:meal===m?C.accent:C.muted,fontWeight:700,fontSize:12,cursor:"pointer"}}>{m==="açken"?"🌅 Açken":"🍽 Tokluk"}</button>)}
+      </div>
+      <input value={note} onChange={e=>setNote(e.target.value)} placeholder="Not (opsiyonel)" style={{width:"100%",background:C.bg,border:`1px solid ${C.border}`,borderRadius:9,padding:"9px 12px",color:C.text,fontSize:12,outline:"none",boxSizing:"border-box",marginBottom:8}}/>
+      {preview&&<div style={{marginBottom:10,padding:"9px 12px",borderRadius:10,background:`${preview.color}15`,border:`1px solid ${preview.color}44`,fontSize:12,color:preview.color,fontWeight:700}}>{preview.label} — {preview.advice}</div>}
+      <div style={{display:"flex",gap:8}}><Btn onClick={add} style={{flex:1}}>Kaydet</Btn><Btn onClick={()=>setShow(false)} color={C.border} outline style={{flex:1}}>İptal</Btn></div>
+    </Card>:<button onClick={()=>setShow(true)} style={{width:"100%",background:C.accentDim,border:`1px dashed ${C.accent}`,borderRadius:14,padding:"13px",color:C.accent,fontSize:14,fontWeight:800,cursor:"pointer",marginBottom:12}}>+ Yeni Ölçüm Ekle</button>}
+    <Card>
+      <div style={{fontSize:13,fontWeight:800,color:C.text,marginBottom:10}}>📋 Geçmiş</div>
+      {!log.length&&<div style={{textAlign:"center",color:C.muted,fontSize:12,padding:"16px 0"}}>Henüz ölçüm yok</div>}
+      {log.map((r,i)=>{const an=analyzeGlucose(r.value,r.meal);return <div key={r.id} style={{display:"flex",alignItems:"center",gap:10,padding:"9px 0",borderBottom:i<log.length-1?`1px solid ${C.faint}`:"none"}}>
+        <div style={{width:9,height:9,borderRadius:"50%",background:an.color,flexShrink:0}}/>
+        <div style={{flex:1}}><div style={{fontSize:12,color:C.text}}>{r.note||r.meal}</div><div style={{fontSize:10,color:C.muted}}>{r.time} · {r.meal}</div></div>
+        <div style={{textAlign:"right"}}><div style={{fontSize:18,fontWeight:900,color:an.color}}>{r.value}</div><div style={{fontSize:9,color:an.color}}>{an.status}</div></div>
+      </div>;})}
+    </Card>
+  </div>;
+}
+
+// ─── AI İLAÇ TARAMA (Anthropic API) ──────────
+async function scanMedWithAI(imageBase64) {
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 500,
+        messages: [{
+          role: "user",
+          content: [
+            {
+              type: "image",
+              source: { type: "base64", media_type: "image/jpeg", data: imageBase64 }
+            },
+            {
+              type: "text",
+              text: `Bu ilaç kutusunu veya prospektüsünü analiz et. Yalnızca JSON döndür, başka hiçbir şey yazma:
+{"name":"İlaç adı","dose":"Dozu (örn: 500mg)","disease":"Hangi hastalık için (örn: Diyabet, Hipertansiyon)","stock":30,"info":"Kısa kullanım bilgisi"}`
+            }
+          ]
+        }]
+      })
+    });
+    const d = await res.json();
+    const txt = d.content?.map(x=>x.text||"").join("").trim();
+    const clean = txt.replace(/```json|```/g,"").trim();
+    return JSON.parse(clean);
+  } catch(e) {
+    return null;
+  }
+}
+
+// ─── SESLİ KOMUT PARSER ───────────────────────
+// "günde 3 kere sabah 08:00 öğle 13:00 akşam 20:00" → ["08:00","13:00","20:00"]
+function parseVoiceTimes(transcript) {
+  const times = [];
+  // Match HH:MM pattern
+  const hhmmRe = /\b([01]?\d|2[0-3])[:\s]([0-5]\d)\b/g;
+  let m;
+  while ((m = hhmmRe.exec(transcript)) !== null) {
+    const hh = m[1].padStart(2,"0"), mm = m[2].padStart(2,"0");
+    const t = `${hh}:${mm}`;
+    if (!times.includes(t)) times.push(t);
+  }
+  // Match word-based: "sekiz", "on üç", "yirmi" etc.
+  const wordMap = {
+    "gece yarısı":"00:00","sabah altı":"06:00","sabah yedi":"07:00","sabah sekiz":"08:00",
+    "sabah dokuz":"09:00","sabah on":"10:00","sabah on bir":"11:00","öğlen":"12:00",
+    "öğle":"12:00","on üç":"13:00","on dört":"14:00","on beş":"15:00","on altı":"16:00",
+    "on yedi":"17:00","on sekiz":"18:00","akşam altı":"18:00","akşam yedi":"19:00",
+    "akşam sekiz":"20:00","akşam dokuz":"21:00","gece on":"22:00","gece on bir":"23:00",
+    "sabah":"07:00","öğleden sonra":"14:00","akşam":"20:00","gece":"22:00",
+  };
+  const low = transcript.toLowerCase();
+  Object.entries(wordMap).forEach(([word, t]) => {
+    if (low.includes(word) && !times.includes(t)) times.push(t);
+  });
+  // Match "X kere/kez" pattern — suggest evenly spaced times
+  const kereM = transcript.match(/(\d+)\s*(kere|kez|defa|sefer)/i);
+  if (kereM && times.length === 0) {
+    const n = parseInt(kereM[1]);
+    if (n >= 1 && n <= 6) {
+      const baseHours = {1:[8], 2:[8,20], 3:[8,14,20], 4:[8,12,16,20], 5:[7,11,14,17,21], 6:[7,10,13,16,19,22]};
+      (baseHours[n]||[]).forEach(h => {
+        const t = `${String(h).padStart(2,"0")}:00`;
+        if (!times.includes(t)) times.push(t);
+      });
+    }
+  }
+  return times.sort();
+}
+
+// ─── MEDS ─────────────────────────────────────
+function MedsTab({data,setData}){
+  const slots=getMedSlots(data.medications);
+  const sc={taken:C.accent,upcoming:C.muted,due_now:C.warn,missed_recent:C.danger,missed:C.danger};
+  const sl={taken:"✓ Alındı",upcoming:"Bekliyor",due_now:"⚡ Şimdi Al!",missed_recent:"⚠ Atlandı",missed:"🔴 Atlandı"};
+  const [showAdd,setShowAdd]=useState(false);
+  const [addMode,setAddMode]=useState("menu"); // menu | manual | scan | voice
+  const [form,setForm]=useState({name:"",dose:"",times:[],disease:"",color:C.accent,stock:30});
+  const [ti,setTi]=useState("");
+
+  // Camera scan states
+  const [scanning,setScanning]=useState(false);
+  const [scanResult,setScanResult]=useState(null);
+  const [scanError,setScanError]=useState("");
+  const fileRef=useRef();
+
+  // Voice states
+  const [listening,setListening]=useState(false);
+  const [voiceStep,setVoiceStep]=useState("idle"); // idle | waiting_times | done
+  const [transcript,setTranscript]=useState("");
+  const [parsedTimes,setParsedTimes]=useState([]);
+  const recognizerRef=useRef(null);
+
+  const mark=(medId,time)=>{
+    const td=new Date().toISOString().slice(0,10),key=`${td}_${time}`;
+    const med=data.medications.find(m=>m.id===medId);
+    playOk();
+    if(med)speak(`${med.name}${med.disease?`, ${med.disease} ilacı,`:","} ${med.dose} alındı.`);
+    const updated={...data,medications:data.medications.map(m=>m.id===medId?{...m,taken:[...m.taken.filter(k=>k!==key),key],stock:Math.max(0,m.stock-1)}:m)};
+    setData(updated);saveData(updated);
+  };
+
+  const addTime=()=>{const t=ti.trim();if(!t||!/^\d{2}:\d{2}$/.test(t)||form.times.includes(t))return;setForm(f=>({...f,times:[...f.times,t].sort()}));setTi("");};
+  const removeTime=(t)=>setForm(f=>({...f,times:f.times.filter(x=>x!==t)}));
+
+  const addMed=()=>{
+    if(!form.name.trim()||!form.times.length)return;
+    const nm={id:Date.now(),...form,taken:[]};
+    const updated={...data,medications:[...data.medications,nm]};
+    setData(updated);saveData(updated);
+    setForm({name:"",dose:"",times:[],disease:"",color:C.accent,stock:30});
+    setTi("");setScanResult(null);setTranscript("");setParsedTimes([]);
+    setShowAdd(false);setAddMode("menu");
+    speak(`${nm.name} ilacı başarıyla eklendi.`);
+  };
+
+  const resetAdd=()=>{setShowAdd(false);setAddMode("menu");setScanResult(null);setScanError("");setTranscript("");setParsedTimes([]);setForm({name:"",dose:"",times:[],disease:"",color:C.accent,stock:30});};
+
+  // ── CAMERA SCAN ──
+  const handleImageSelect = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setScanning(true);setScanError("");setScanResult(null);
+    speak("İlaç kutusu taranıyor, lütfen bekleyin.");
+    try {
+      const base64 = await new Promise((res,rej)=>{
+        const r=new FileReader();r.onload=()=>res(r.result.split(",")[1]);r.onerror=rej;r.readAsDataURL(file);
+      });
+      const result = await scanMedWithAI(base64);
+      if (result && result.name) {
+        setScanResult(result);
+        setForm(f=>({...f,name:result.name||"",dose:result.dose||"",disease:result.disease||"",stock:result.stock||30}));
+        speak(`İlaç tanındı: ${result.name}. Şimdi kullanım saatlerini sesli söyleyin.`);
+        setAddMode("voice");setVoiceStep("waiting_times");
+      } else {
+        setScanError("İlaç tanınamadı. Lütfen daha net bir fotoğraf çekin veya manuel girin.");
+        speak("İlaç tanınamadı. Manuel giriş yapabilirsiniz.");
+        setAddMode("manual");
+      }
+    } catch(err) {
+      setScanError("Tarama hatası. Manuel giriş yapınız.");
+      setAddMode("manual");
+    }
+    setScanning(false);
+  };
+
+  // ── VOICE RECOGNITION ──
+  const startListening = () => {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { alert("Tarayıcınız sesli komut desteklemiyor."); return; }
+    const r = new SR();
+    r.lang = "tr-TR"; r.continuous = false; r.interimResults = true;
+    r.onstart = () => { setListening(true); };
+    r.onresult = (e) => {
+      const txt = Array.from(e.results).map(x=>x[0].transcript).join(" ");
+      setTranscript(txt);
+      if (e.results[e.results.length-1].isFinal) {
+        const times = parseVoiceTimes(txt);
+        setParsedTimes(times);
+        if (times.length > 0) {
+          setForm(f=>({...f, times:[...new Set([...f.times,...times])].sort()}));
+          speak(`Anlaşıldı. ${times.length} saat eklendi: ${times.join(", ")}. Dilerseniz daha fazla ekleyebilirsiniz.`);
+        } else {
+          speak("Saat anlaşılamadı. Lütfen tekrar deneyin. Örnek: sabah sekizde, öğle birde, akşam sekizde.");
+        }
+        setListening(false);setVoiceStep("done");
+      }
+    };
+    r.onerror = () => { setListening(false); speak("Ses algılanamadı, tekrar deneyin."); };
+    r.onend = () => setListening(false);
+    recognizerRef.current = r;
+    r.start();
+    setVoiceStep("waiting_times");
+    speak("Dinliyorum. Kullanım saatlerini söyleyin. Örnek: günde 3 kere, sabah sekiz, öğle iki, akşam sekiz.");
+  };
+
+  const stopListening = () => { recognizerRef.current?.stop(); setListening(false); };
+
+  const missed=slots.filter(s=>["missed","missed_recent"].includes(s.status));
+  const due=slots.filter(s=>s.status==="due_now");
+  const MED_COLORS=[C.accent,C.info,C.warn,C.danger,C.purple];
+
+  return <div style={{padding:"0 14px 24px"}}>
+    {missed.length>0&&<div style={{background:C.dangerDim,border:`1px solid ${C.danger}`,borderRadius:12,padding:"10px 14px",marginBottom:10}}>
+      <div style={{fontSize:13,fontWeight:800,color:C.danger,marginBottom:6}}>🔴 {missed.length} İlaç Alınmadı</div>
+      {missed.map(s=> <div key={s.takenKey} style={{fontSize:11,color:C.muted,marginBottom:2,display:"flex",gap:5}}>
+        <span style={{color:C.danger}}>•</span><strong style={{color:C.text}}>{s.med.name}</strong>
+        {s.med.disease&&<span style={{background:`${s.med.color}22`,color:s.med.color,borderRadius:4,padding:"0px 5px",fontSize:9,fontWeight:800}}>{s.med.disease}</span>}
+        <span>{s.med.dose} · {s.time}</span>
+      </div>)}
+    </div>}
+    {due.length>0&&<div style={{background:C.warnDim,border:`1px solid ${C.warn}`,borderRadius:12,padding:"10px 14px",marginBottom:10}}>
+      <div style={{fontSize:13,fontWeight:800,color:C.warn,marginBottom:6}}>⚡ Şimdi Alınmalı!</div>
+      {due.map(s=> <div key={s.takenKey} style={{fontSize:11,color:C.muted,marginBottom:2,display:"flex",gap:5}}>
+        <span style={{color:C.warn}}>•</span><strong style={{color:C.text}}>{s.med.name}</strong>
+        {s.med.disease&&<span style={{background:`${s.med.color}22`,color:s.med.color,borderRadius:4,padding:"0px 5px",fontSize:9,fontWeight:800}}>{s.med.disease}</span>}
+        <span>{s.med.dose} · {s.time}</span>
+      </div>)}
+    </div>}
+
+    {/* ── İLAÇ EKLEME BÖLÜMÜ ── */}
+    {!showAdd && <button onClick={()=>setShowAdd(true)} style={{width:"100%",background:C.purpleDim,border:`1px dashed ${C.purple}`,borderRadius:14,padding:"12px",color:C.purple,fontSize:13,fontWeight:800,cursor:"pointer",marginBottom:10}}>+ İlaç Ekle</button>}
+
+    {showAdd && addMode==="menu" && <Card style={{marginBottom:10}}>
+      <div style={{fontSize:13,fontWeight:800,color:C.text,marginBottom:6}}>İlaç nasıl eklemek istersiniz?</div>
+      <div style={{fontSize:11,color:C.muted,marginBottom:14,lineHeight:1.6}}>İlaç kutusunu tarayın — bilgiler otomatik dolar. Ardından saatleri sesli söyleyin.</div>
+      <div style={{display:"flex",flexDirection:"column",gap:10}}>
+        {/* CAMERA */}
+        <button onClick={()=>fileRef.current?.click()} style={{background:`${C.accent}15`,border:`2px solid ${C.accent}`,borderRadius:14,padding:"16px",cursor:"pointer",display:"flex",alignItems:"center",gap:14,textAlign:"left"}}>
+          <div style={{width:48,height:48,borderRadius:12,background:C.accentDim,display:"flex",alignItems:"center",justifyContent:"center",fontSize:26,flexShrink:0}}>📷</div>
+          <div>
+            <div style={{fontSize:14,fontWeight:800,color:C.accent}}>İlaç Kutusunu Tara</div>
+            <div style={{fontSize:11,color:C.muted,marginTop:2}}>Kamera veya galeri ile ilaç kutusunu tara, bilgiler otomatik gelir</div>
+          </div>
+        </button>
+        <input ref={fileRef} type="file" accept="image/*" capture="environment" style={{display:"none"}} onChange={handleImageSelect}/>
+
+        {/* MANUAL */}
+        <button onClick={()=>setAddMode("manual")} style={{background:`${C.info}15`,border:`2px solid ${C.info}`,borderRadius:14,padding:"16px",cursor:"pointer",display:"flex",alignItems:"center",gap:14,textAlign:"left"}}>
+          <div style={{width:48,height:48,borderRadius:12,background:C.infoDim,display:"flex",alignItems:"center",justifyContent:"center",fontSize:26,flexShrink:0}}>✏️</div>
+          <div>
+            <div style={{fontSize:14,fontWeight:800,color:C.info}}>Manuel Giriş</div>
+            <div style={{fontSize:11,color:C.muted,marginTop:2}}>İlaç bilgilerini kendiniz yazın</div>
+          </div>
+        </button>
+
+        <Btn onClick={resetAdd} color={C.border} outline style={{width:"100%"}}>İptal</Btn>
+      </div>
+    </Card>}
+
+    {/* ── TARAMA BEKLEME ── */}
+    {showAdd && addMode==="scan" && scanning && <Card style={{textAlign:"center",padding:"30px 20px",marginBottom:10}}>
+      <div style={{fontSize:48,marginBottom:12}}>🔍</div>
+      <div style={{fontSize:14,fontWeight:800,color:C.accent,marginBottom:6}}>İlaç Analiz Ediliyor...</div>
+      <div style={{fontSize:11,color:C.muted}}>Yapay zeka ilaç bilgilerini tanımlıyor</div>
+      <div style={{display:"flex",justifyContent:"center",gap:6,marginTop:16}}>
+        {[0,1,2].map(i=> <div key={i} style={{width:8,height:8,borderRadius:"50%",background:C.accent,animation:`pulse ${0.6+i*0.2}s infinite`}}/>)}
+      </div>
+    </Card>}
+
+    {scanError && <div style={{background:C.dangerDim,border:`1px solid ${C.danger}`,borderRadius:12,padding:"10px 14px",marginBottom:10,fontSize:12,color:C.danger}}>{scanError}</div>}
+
+    {/* ── TARAMA SONUCU + SESLI KOMUT ── */}
+    {showAdd && (addMode==="manual" || addMode==="voice") && <Card style={{marginBottom:10}}>
+
+      {/* Scan result banner */}
+      {scanResult && <div style={{background:C.accentDim,border:`1px solid ${C.accent}44`,borderRadius:12,padding:"10px 14px",marginBottom:14,display:"flex",gap:10,alignItems:"flex-start"}}>
+        <span style={{fontSize:22}}>✅</span>
+        <div>
+          <div style={{fontSize:12,fontWeight:800,color:C.accent,marginBottom:2}}>İlaç Tanındı!</div>
+          <div style={{fontSize:11,color:C.muted,lineHeight:1.6}}>{scanResult.info||"Bilgiler forma aktarıldı."}</div>
+        </div>
+      </div>}
+
+      <div style={{fontSize:13,fontWeight:800,color:C.text,marginBottom:12}}>
+        {scanResult?"📋 İlaç Bilgileri":"✏️ İlaç Ekle"}
+      </div>
+
+      <Inp label="İlaç Adı" value={form.name} onChange={v=>setForm(f=>({...f,name:v}))} placeholder="Örn: Metformin" required/>
+      <Inp label="Doz" value={form.dose} onChange={v=>setForm(f=>({...f,dose:v}))} placeholder="500mg"/>
+      <Inp label="Hastalık" value={form.disease} onChange={v=>setForm(f=>({...f,disease:v}))} placeholder="Diyabet"/>
+      <Inp label="Stok (adet)" value={String(form.stock)} onChange={v=>setForm(f=>({...f,stock:parseInt(v)||0}))} placeholder="30" type="number"/>
+
+      {/* ── SESLI SAAT EKLEME ── */}
+      <div style={{marginBottom:12}}>
+        <div style={{fontSize:11,color:C.muted,marginBottom:8}}>İlaç Saatleri <span style={{color:C.danger}}>*</span></div>
+
+        {/* Voice button */}
+        <button
+          onClick={listening ? stopListening : startListening}
+          style={{width:"100%",background:listening?`${C.danger}20`:`${C.purple}20`,border:`2px solid ${listening?C.danger:C.purple}`,borderRadius:12,padding:"14px",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",gap:10,marginBottom:10,
+            boxShadow:listening?`0 0 16px ${C.danger}66`:"none",transition:"all 0.3s"}}>
+          <span style={{fontSize:22,animation:listening?"pulse 0.8s infinite":"none"}}>{listening?"🔴":"🎤"}</span>
+          <div style={{textAlign:"left"}}>
+            <div style={{fontSize:13,fontWeight:800,color:listening?C.danger:C.purple}}>
+              {listening?"Dinleniyor... (durdurmak için dokun)":"Sesli Saat Ekle"}
+            </div>
+            <div style={{fontSize:10,color:C.muted,marginTop:1}}>
+              {listening?`"${transcript||"konuşun..."}"` :"Örn: günde 3 kere, sabah 8, öğle 2, akşam 8"}
+            </div>
+          </div>
+        </button>
+
+        {/* Parsed times feedback */}
+        {parsedTimes.length>0 && voiceStep==="done" && <div style={{background:C.purpleDim,border:`1px solid ${C.purple}44`,borderRadius:10,padding:"8px 12px",marginBottom:8,fontSize:11,color:C.purple}}>
+          🎤 Algılanan saatler: {parsedTimes.join(", ")} — forma eklendi
+        </div>}
+
+        {/* Manual time picker */}
+        <div style={{display:"flex",gap:8,marginBottom:6}}>
+          <input value={ti} onChange={e=>setTi(e.target.value)} type="time" style={{flex:1,background:C.bg,border:`1px solid ${C.border}`,borderRadius:9,padding:"9px 12px",color:C.text,fontSize:13,outline:"none"}}/>
+          <button onClick={addTime} style={{background:C.accent,border:"none",borderRadius:9,padding:"9px 14px",color:"#000",fontWeight:800,cursor:"pointer"}}>+ Ekle</button>
+        </div>
+
+        {form.times.length>0 ? <div style={{display:"flex",flexWrap:"wrap",gap:5}}>
+          {form.times.map(t=> <span key={t} onClick={()=>removeTime(t)} style={{background:C.accentDim,color:C.accent,border:`1px solid ${C.accent}44`,borderRadius:8,padding:"5px 10px",fontSize:11,fontWeight:700,cursor:"pointer"}}>⏰ {t} ✕</span>)}
+        </div> : <div style={{fontSize:10,color:C.muted,fontStyle:"italic"}}>Saat eklenmedi. Sesli söyleyin veya manuel ekleyin.</div>}
+      </div>
+
+      {/* Color */}
+      <div style={{marginBottom:14}}>
+        <div style={{fontSize:11,color:C.muted,marginBottom:5}}>Renk</div>
+        <div style={{display:"flex",gap:8}}>{MED_COLORS.map(col=> <div key={col} onClick={()=>setForm(f=>({...f,color:col}))} style={{width:26,height:26,borderRadius:"50%",background:col,cursor:"pointer",border:`3px solid ${form.color===col?C.text:"transparent"}`}}/>)}</div>
+      </div>
+
+      <div style={{display:"flex",gap:8}}>
+        <Btn onClick={addMed} disabled={!form.name.trim()||!form.times.length} style={{flex:2}}>
+          {!form.name.trim()?"İlaç Adı Gerekli":!form.times.length?"Saat Gerekli":"💊 Kaydet"}
+        </Btn>
+        <Btn onClick={resetAdd} color={C.border} outline style={{flex:1}}>İptal</Btn>
+      </div>
+    </Card>}
+
+    {/* ── TAKVIM ── */}
+    <Card>
+      <div style={{fontSize:13,fontWeight:800,color:C.text,marginBottom:10}}>📅 Bugünkü Takvim</div>
+      {slots.map(({med,time,takenKey,taken,status})=>{const h=["due_now","missed_recent","missed"].includes(status);return <div key={takenKey} style={{display:"flex",gap:10,alignItems:"center",padding:"10px 8px",marginBottom:4,borderRadius:12,background:h?`${sc[status]}10`:"transparent",border:h?`1px solid ${sc[status]}33`:"none"}}>
+        <div style={{width:36,height:36,borderRadius:10,background:`${med.color}20`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:16}}>💊</div>
+        <div style={{flex:1}}>
+          <div style={{fontSize:12,fontWeight:700,color:C.text,display:"flex",gap:5,alignItems:"center",flexWrap:"wrap"}}>
+            {med.name}
+            {med.disease&&<span style={{background:`${med.color}22`,color:med.color,border:`1px solid ${med.color}44`,borderRadius:5,padding:"1px 6px",fontSize:9,fontWeight:800}}>{med.disease}</span>}
+          </div>
+          <div style={{fontSize:10,color:C.muted}}>⏰ {time} · {med.dose}</div>
+          <div style={{marginTop:3}}><Badge text={sl[status]} color={sc[status]}/></div>
+        </div>
+        {!taken&&<button onClick={()=>mark(med.id,time)} style={{background:status==="due_now"?C.warn:C.accentDim,border:`2px solid ${status==="due_now"?C.warn:C.accent}`,borderRadius:9,padding:"7px 12px",color:status==="due_now"?"#000":C.accent,fontSize:11,fontWeight:800,cursor:"pointer"}}>✓ Al</button>}
+      </div>;})}
+    </Card>
+
+    {data.medications.filter(m=>m.stock<10).length>0&&<Card warn>
+      <div style={{fontSize:12,fontWeight:800,color:C.warn,marginBottom:8}}>⚠ Stok Uyarısı</div>
+      {data.medications.filter(m=>m.stock<10).map(m=> <div key={m.id} style={{fontSize:11,color:C.muted,display:"flex",justifyContent:"space-between",padding:"4px 0"}}>
+        <span>{m.name}{m.disease&&<span style={{color:m.color,marginLeft:4,fontSize:10}}>({m.disease})</span>} {m.dose}</span>
+        <span style={{color:C.warn,fontWeight:700}}>{m.stock} adet</span>
+      </div>)}
+    </Card>}
+
+    {/* ── İLAÇ LİSTESİ (Düzenle/Sil) ── */}
+    <MedListManager data={data} setData={setData}/>
+  </div>;
+}
+
+// ─── İLAÇ LİSTE YÖNETİCİSİ ──────────────────
+function MedListManager({data,setData}){
+  const[editId,setEditId]=useState(null);
+  const[ef,setEf]=useState({name:"",dose:"",disease:"",times:[],color:C.accent,stock:30});
+  const[ti,setTi]=useState("");
+  const MC=[C.accent,C.info,C.warn,C.danger,C.purple];
+
+  const startEdit=(m)=>{setEditId(m.id);setEf({name:m.name,dose:m.dose||"",disease:m.disease||"",times:[...(m.times||[])],color:m.color||C.accent,stock:m.stock||0});setTi("");};
+  const cancelEdit=()=>{setEditId(null);setTi("");};
+  const addT=()=>{const t=ti.trim();if(!t||!/^\d{2}:\d{2}$/.test(t)||ef.times.includes(t))return;setEf(f=>({...f,times:[...f.times,t].sort()}));setTi("");};
+  const saveEdit=()=>{
+    if(!ef.name.trim()||!ef.times.length)return;
+    const updated={...data,medications:data.medications.map(m=>m.id===editId?{...m,...ef}:m)};
+    setData(updated);saveData(updated);cancelEdit();
+  };
+  const delMed=(id)=>{
+    if(!window.confirm("Bu ilacı silmek istediğinizden emin misiniz?"))return;
+    const updated={...data,medications:data.medications.filter(m=>m.id!==id)};
+    setData(updated);saveData(updated);
+  };
+
+  if(!data.medications.length)return null;
+
+  return <Card style={{background:C.card2}}>
+    <div style={{fontSize:13,fontWeight:800,color:C.text,marginBottom:12}}>📋 Tüm İlaçlarım</div>
+    {data.medications.map(m=>(
+      <div key={m.id} style={{marginBottom:10,paddingBottom:10,borderBottom:"1px solid "+C.faint}}>
+        {editId===m.id?(
+          <div>
+            <div style={{fontSize:12,fontWeight:800,color:C.accent,marginBottom:10}}>✏ Düzenleniyor: {m.name}</div>
+            {[["İlaç Adı",ef.name,v=>setEf(f=>({...f,name:v})),"text"],["Doz",ef.dose,v=>setEf(f=>({...f,dose:v})),"text"],["Hastalık",ef.disease,v=>setEf(f=>({...f,disease:v})),"text"],["Stok (adet)",String(ef.stock),v=>setEf(f=>({...f,stock:parseInt(v)||0})),"number"]].map(([l,v,fn,tp])=>(
+              <div key={l} style={{marginBottom:8}}>
+                <div style={{fontSize:10,color:C.muted,marginBottom:3}}>{l}</div>
+                <input value={v} onChange={e=>fn(e.target.value)} type={tp}
+                  style={{width:"100%",background:C.bg,border:"1px solid "+(v?C.accent:C.border),borderRadius:8,padding:"9px 11px",color:C.text,fontSize:12,outline:"none",boxSizing:"border-box"}}/>
+              </div>
+            ))}
+            <div style={{marginBottom:10}}>
+              <div style={{fontSize:10,color:C.muted,marginBottom:4}}>İlaç Saatleri</div>
+              <div style={{display:"flex",gap:6,marginBottom:6}}>
+                <input value={ti} onChange={e=>setTi(e.target.value)} type="time"
+                  style={{flex:1,background:C.bg,border:"1px solid "+C.border,borderRadius:8,padding:"8px 10px",color:C.text,fontSize:12,outline:"none"}}/>
+                <button onClick={addT} style={{background:C.accent,border:"none",borderRadius:8,padding:"8px 12px",color:"#000",fontWeight:800,fontSize:11,cursor:"pointer"}}>+ Ekle</button>
+              </div>
+              <div style={{display:"flex",flexWrap:"wrap",gap:4}}>
+                {ef.times.map(t=> <span key={t} onClick={()=>setEf(f=>({...f,times:f.times.filter(x=>x!==t)}))}
+                  style={{background:C.accentDim,color:C.accent,border:"1px solid "+C.accent+"44",borderRadius:6,padding:"3px 8px",fontSize:10,fontWeight:700,cursor:"pointer"}}>⏰ {t} ✕</span>)}
+              </div>
+            </div>
+            <div style={{marginBottom:10}}>
+              <div style={{fontSize:10,color:C.muted,marginBottom:4}}>Renk</div>
+              <div style={{display:"flex",gap:6}}>{MC.map(col=> <div key={col} onClick={()=>setEf(f=>({...f,color:col}))} style={{width:24,height:24,borderRadius:"50%",background:col,cursor:"pointer",border:"3px solid "+(ef.color===col?C.text:"transparent")}}/>)}</div>
+            </div>
+            <div style={{display:"flex",gap:6}}>
+              <button onClick={saveEdit} disabled={!ef.name.trim()||!ef.times.length}
+                style={{flex:2,background:ef.name.trim()&&ef.times.length?C.accent:"#1e304d",border:"none",borderRadius:10,padding:"10px",color:ef.name.trim()&&ef.times.length?"#000":C.muted,fontWeight:800,fontSize:12,cursor:"pointer"}}>✓ Kaydet</button>
+              <button onClick={cancelEdit} style={{flex:1,background:"transparent",border:"1px solid "+C.border,borderRadius:10,padding:"10px",color:C.muted,fontSize:12,cursor:"pointer"}}>İptal</button>
+            </div>
+          </div>
+        ):(
+          <div style={{display:"flex",gap:10,alignItems:"flex-start"}}>
+            <div style={{width:36,height:36,borderRadius:10,background:m.color+"20",display:"flex",alignItems:"center",justifyContent:"center",fontSize:18,flexShrink:0}}>💊</div>
+            <div style={{flex:1,minWidth:0}}>
+              <div style={{fontSize:12,fontWeight:800,color:C.text,display:"flex",gap:5,flexWrap:"wrap",alignItems:"center"}}>
+                {m.name}
+                {m.disease&&<span style={{background:m.color+"22",color:m.color,border:"1px solid "+m.color+"44",borderRadius:4,padding:"1px 6px",fontSize:9,fontWeight:800}}>{m.disease}</span>}
+              </div>
+              <div style={{fontSize:10,color:C.muted,marginTop:2}}>{m.dose} · {(m.times||[]).join(", ")} · {m.stock} adet</div>
+            </div>
+            <div style={{display:"flex",gap:5,flexShrink:0}}>
+              <button onClick={()=>startEdit(m)} style={{background:C.infoDim,border:"1px solid "+C.info,borderRadius:8,padding:"6px 10px",color:C.info,fontSize:10,fontWeight:700,cursor:"pointer"}}>✏</button>
+              <button onClick={()=>delMed(m.id)} style={{background:C.dangerDim,border:"1px solid "+C.danger,borderRadius:8,padding:"6px 10px",color:C.danger,fontSize:10,fontWeight:700,cursor:"pointer"}}>🗑</button>
+            </div>
+          </div>
+        )}
+      </div>
+    ))}
+  </Card>;
+}
+
+// ─── RECETE ───────────────────────────────────
+function ReceteTab({data,setData}){
+  const[sec,setSec]=useState("stock");
+  const[stockId,setStockId]=useState(null);
+  const[stockVal,setStockVal]=useState("");
+  const[showPrx,setShowPrx]=useState(false);
+  const[showAppt,setShowAppt]=useState(false);
+  const[showNote,setShowNote]=useState(false);
+  const[prxF,setPrxF]=useState({doctor:"",date:"",medications:"",hospital:"",note:""});
+  const[apptF,setApptF]=useState({title:"",doctor:"",hospital:"",date:"",time:"",disease:"",note:""});
+  const[noteF,setNoteF]=useState({doctor:"",date:new Date().toISOString().slice(0,10),note:"",controlMonths:"",controlDate:"",disease:""});
+
+  const saveStock=id=>{const v=parseInt(stockVal);if(isNaN(v)||v<0)return;const updated={...data,medications:data.medications.map(m=>m.id===id?{...m,stock:v}:m)};setData(updated);saveData(updated);setStockId(null);};
+  const delItem=(key,id)=>{const updated={...data,[key]:(data[key]||[]).filter(x=>x.id!==id)};setData(updated);saveData(updated);};
+
+  const addPrx=()=>{if(!prxF.doctor)return;const updated={...data,prescriptions:[...(data.prescriptions||[]),{id:Date.now(),...prxF}]};setData(updated);saveData(updated);setPrxF({doctor:"",date:"",medications:"",hospital:"",note:""});setShowPrx(false);};
+  const addAppt=()=>{if(!apptF.title||!apptF.date)return;const updated={...data,appointments:[...(data.appointments||[]),{id:Date.now(),...apptF}]};setData(updated);saveData(updated);setApptF({title:"",doctor:"",hospital:"",date:"",time:"",disease:"",note:""});setShowAppt(false);};
+  const addNote=()=>{
+    if(!noteF.doctor||!noteF.note)return;
+    const controlDate=noteF.controlMonths?addMonths(noteF.date,parseInt(noteF.controlMonths)):noteF.controlDate;
+    const updated={...data,doctorNotes:[...(data.doctorNotes||[]),{id:Date.now(),...noteF,controlDate}]};
+    setData(updated);saveData(updated);setNoteF({doctor:"",date:new Date().toISOString().slice(0,10),note:"",controlMonths:"",controlDate:"",disease:""});setShowNote(false);
+  };
+
+  const apptAlerts=data.doctorNotes.filter(n=>{const d=daysUntil(n.controlDate);return d!==null&&d>=0&&d<=7;});
+  const critStock=data.medications.filter(m=>{const d=calcDays(m);return d!==null&&d<=7;});
+  const lowStock=data.medications.filter(m=>{const d=calcDays(m);return d!==null&&d>7&&d<=14;});
+  const upcoming=[...(data.appointments||[])].filter(a=>daysUntil(a.date)>=0).sort((a,b)=>a.date.localeCompare(b.date));
+  const past=[...(data.appointments||[])].filter(a=>daysUntil(a.date)<0).sort((a,b)=>b.date.localeCompare(a.date));
+
+  return <div style={{padding:"0 14px 24px"}}>
+    {(apptAlerts.length>0||critStock.length>0)&&<div style={{background:C.dangerDim,border:`1px solid ${C.danger}`,borderRadius:12,padding:"10px 14px",marginBottom:10}}>
+      <div style={{fontSize:12,fontWeight:800,color:C.danger,marginBottom:6}}>🚨 Kritik Uyarılar</div>
+      {apptAlerts.map(n=>{const d=daysUntil(n.controlDate);return <div key={n.id} style={{fontSize:11,color:C.text,marginBottom:3}}>📅 <strong>Dr. {n.doctor}</strong> — {d===0?"Bugün!":`${d} gün kaldı`} ({fmt(n.controlDate)})</div>;})}
+      {critStock.map(m=> <div key={m.id} style={{fontSize:11,color:C.text,marginBottom:3}}>💊 <strong>{m.name}</strong>{m.disease&&<span style={{color:m.color}}> ({m.disease})</span>} — {calcDays(m)} gün kaldı</div>)}
+    </div>}
+    {lowStock.length>0&&critStock.length===0&&<div style={{background:C.warnDim,border:`1px solid ${C.warn}`,borderRadius:12,padding:"10px 14px",marginBottom:10}}>
+      <div style={{fontSize:12,fontWeight:800,color:C.warn,marginBottom:5}}>⚠ Stok Azalıyor</div>
+      {lowStock.map(m=> <div key={m.id} style={{fontSize:11,color:C.muted,marginBottom:2}}>💊 <strong style={{color:C.text}}>{m.name}</strong>{m.disease&&<span style={{color:m.color,fontSize:10,marginLeft:4}}>({m.disease})</span>} — {calcDays(m)} gün kaldı</div>)}
+    </div>}
+
+    <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr 1fr",gap:5,marginBottom:12}}>
+      {[{k:"stock",l:"Stok",i:"📦"},{k:"prescriptions",l:"Reçete",i:"📄"},{k:"appointments",l:"Randevu",i:"📅"},{k:"notes",l:"Dr. Not",i:"📝"}].map(s=>(
+        <button key={s.k} onClick={()=>setSec(s.k)} style={{padding:"7px 3px",borderRadius:10,border:`2px solid ${sec===s.k?C.accent:C.border}`,background:sec===s.k?C.accentDim:"transparent",color:sec===s.k?C.accent:C.muted,fontSize:9,fontWeight:700,cursor:"pointer",display:"flex",flexDirection:"column",alignItems:"center",gap:2}}>
+          <span style={{fontSize:15}}>{s.i}</span>{s.l}
+        </button>
+      ))}
+    </div>
+
+    {/* STOCK */}
+    {sec==="stock"&&<Card style={{background:C.card2}}>
+      <div style={{fontSize:13,fontWeight:800,color:C.text,marginBottom:4}}>📦 İlaç Stok</div>
+      <div style={{fontSize:10,color:C.muted,marginBottom:12}}>Günlük doz × stok → kaç gün yeterli</div>
+      {data.medications.map(m=>{
+        const days=calcDays(m),col=days===null?"":days<=7?C.danger:days<=14?C.warn:C.accent,pct=days?Math.min(days/30,1):0,isEd=stockId===m.id;
+        return <div key={m.id} style={{marginBottom:12,paddingBottom:12,borderBottom:`1px solid ${C.faint}`}}>
+          <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:6}}>
+            <div style={{width:34,height:34,borderRadius:9,background:`${m.color}20`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:16}}>💊</div>
+            <div style={{flex:1}}>
+              <div style={{fontSize:12,fontWeight:700,color:C.text,display:"flex",gap:5,flexWrap:"wrap"}}>
+                {m.name}{m.disease&&<span style={{background:`${m.color}22`,color:m.color,border:`1px solid ${m.color}44`,borderRadius:4,padding:"0 5px",fontSize:9,fontWeight:800}}>{m.disease}</span>}
+              </div>
+              <div style={{fontSize:10,color:C.muted}}>{m.dose} · {m.times.length}x/gün · {m.stock} adet</div>
+            </div>
+            {days!==null&&<div style={{textAlign:"right"}}><div style={{fontSize:16,fontWeight:900,color:col}}>{days}</div><div style={{fontSize:9,color:C.muted}}>gün</div></div>}
+          </div>
+          {days!==null&&<div style={{background:C.faint,borderRadius:100,height:6,marginBottom:6,overflow:"hidden"}}><div style={{width:`${pct*100}%`,height:"100%",background:col,borderRadius:100}}/></div>}
+          {isEd?<div style={{display:"flex",gap:6}}>
+            <input value={stockVal} onChange={e=>setStockVal(e.target.value)} type="number" placeholder="Yeni adet" style={{flex:1,background:C.bg,border:`1px solid ${C.accent}`,borderRadius:8,padding:"8px 10px",color:C.text,fontSize:13,outline:"none"}}/>
+            <button onClick={()=>saveStock(m.id)} style={{background:C.accent,border:"none",borderRadius:8,padding:"8px 14px",color:"#000",fontWeight:800,cursor:"pointer"}}>Kaydet</button>
+            <button onClick={()=>setStockId(null)} style={{background:C.faint,border:"none",borderRadius:8,padding:"8px 10px",color:C.muted,cursor:"pointer"}}>✕</button>
+          </div>:<button onClick={()=>{setStockId(m.id);setStockVal(String(m.stock));}} style={{background:"transparent",border:`1px solid ${C.border}`,borderRadius:8,padding:"6px 12px",color:C.muted,fontSize:10,fontWeight:700,cursor:"pointer",width:"100%"}}>✏ Stok Güncelle</button>}
+        </div>;
+      })}
+    </Card>}
+
+    {/* PRESCRIPTIONS */}
+    {sec==="prescriptions"&&<>
+      {showPrx?<Card>
+        <div style={{fontSize:13,fontWeight:800,color:C.text,marginBottom:12}}>📄 Reçete Ekle</div>
+        <Inp label="Doktor" value={prxF.doctor} onChange={v=>setPrxF(f=>({...f,doctor:v}))} placeholder="Dr. Ahmet Kaya" required/>
+        <Inp label="Hastane" value={prxF.hospital} onChange={v=>setPrxF(f=>({...f,hospital:v}))} placeholder="Acıbadem"/>
+        <Inp label="Tarih" value={prxF.date} onChange={v=>setPrxF(f=>({...f,date:v}))} type="date"/>
+        <Inp label="İlaçlar" value={prxF.medications} onChange={v=>setPrxF(f=>({...f,medications:v}))} placeholder="Metformin 1000mg, Ramipril 10mg..."/>
+        <Inp label="Not" value={prxF.note} onChange={v=>setPrxF(f=>({...f,note:v}))} placeholder="Opsiyonel"/>
+        <div style={{display:"flex",gap:8}}><Btn onClick={addPrx} style={{flex:1}}>Kaydet</Btn><Btn onClick={()=>setShowPrx(false)} color={C.border} outline style={{flex:1}}>İptal</Btn></div>
+      </Card>:<button onClick={()=>setShowPrx(true)} style={{width:"100%",background:C.accentDim,border:`1px dashed ${C.accent}`,borderRadius:14,padding:"12px",color:C.accent,fontSize:13,fontWeight:800,cursor:"pointer",marginBottom:10}}>+ Reçete Ekle</button>}
+      {!(data.prescriptions||[]).length&&!showPrx&&<div style={{textAlign:"center",color:C.muted,fontSize:12,padding:"24px 0"}}>Henüz reçete eklenmedi</div>}
+      {(data.prescriptions||[]).map(p=> <Card key={p.id}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start"}}>
+          <div style={{display:"flex",gap:10}}><span style={{fontSize:24}}>📄</span><div><div style={{fontSize:13,fontWeight:800,color:C.text}}>Dr. {p.doctor}</div><div style={{fontSize:10,color:C.muted}}>{p.hospital} · {fmt(p.date)}</div></div></div>
+          <button onClick={()=>delItem("prescriptions",p.id)} style={{background:"transparent",border:"none",color:C.danger,fontSize:16,cursor:"pointer"}}>✕</button>
+        </div>
+        {p.medications&&<div style={{background:C.accentDim,border:`1px solid ${C.accent}44`,borderRadius:8,padding:"7px 10px",marginTop:8}}><div style={{fontSize:9,color:C.accent,fontWeight:700,marginBottom:3}}>💊 YAZILAN İLAÇLAR</div><div style={{fontSize:11,color:C.text,lineHeight:1.6}}>{p.medications}</div></div>}
+        {p.note&&<div style={{fontSize:10,color:C.muted,marginTop:6,fontStyle:"italic"}}>{p.note}</div>}
+      </Card>)}
+    </>}
+
+    {/* APPOINTMENTS */}
+    {sec==="appointments"&&<>
+      {showAppt?<Card>
+        <div style={{fontSize:13,fontWeight:800,color:C.text,marginBottom:12}}>📅 Randevu Ekle</div>
+        <Inp label="Başlık" value={apptF.title} onChange={v=>setApptF(f=>({...f,title:v}))} placeholder="Kardiyoloji Kontrolü" required/>
+        <Inp label="Doktor" value={apptF.doctor} onChange={v=>setApptF(f=>({...f,doctor:v}))} placeholder="Dr. Ahmet Kaya"/>
+        <Inp label="Hastane" value={apptF.hospital} onChange={v=>setApptF(f=>({...f,hospital:v}))} placeholder="Acıbadem"/>
+        <Inp label="Hastalık" value={apptF.disease} onChange={v=>setApptF(f=>({...f,disease:v}))} placeholder="Hipertansiyon"/>
+        <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
+          <Inp label="Tarih" value={apptF.date} onChange={v=>setApptF(f=>({...f,date:v}))} type="date" required/>
+          <Inp label="Saat" value={apptF.time} onChange={v=>setApptF(f=>({...f,time:v}))} type="time"/>
+        </div>
+        <Inp label="Not" value={apptF.note} onChange={v=>setApptF(f=>({...f,note:v}))} placeholder="Açıklama…"/>
+        <div style={{display:"flex",gap:8}}><Btn onClick={addAppt} disabled={!apptF.title||!apptF.date} style={{flex:1}}>Kaydet</Btn><Btn onClick={()=>setShowAppt(false)} color={C.border} outline style={{flex:1}}>İptal</Btn></div>
+      </Card>:<button onClick={()=>setShowAppt(true)} style={{width:"100%",background:C.infoDim,border:`1px dashed ${C.info}`,borderRadius:14,padding:"12px",color:C.info,fontSize:13,fontWeight:800,cursor:"pointer",marginBottom:10}}>+ Randevu Ekle</button>}
+      {upcoming.length>0&&<><div style={{fontSize:11,fontWeight:800,color:C.accent,marginBottom:8}}>📅 Yaklaşan</div>{upcoming.map(a=>{const d=daysUntil(a.date),urg=d!==null&&d<=3;return <Card key={a.id} danger={d===0} warn={d>0&&d<=3}>
+        <div style={{display:"flex",justifyContent:"space-between"}}>
+          <div style={{flex:1}}>
+            <div style={{display:"flex",gap:5,alignItems:"center",flexWrap:"wrap",marginBottom:4}}><div style={{fontSize:13,fontWeight:800,color:C.text}}>{a.title}</div>{a.disease&&<span style={{background:C.infoDim,color:C.info,borderRadius:4,padding:"1px 6px",fontSize:9,fontWeight:800}}>{a.disease}</span>}</div>
+            {a.doctor&&<div style={{fontSize:10,color:C.muted}}>👨‍⚕️ {a.doctor} {a.hospital&&`· ${a.hospital}`}</div>}
+            <div style={{fontSize:11,color:urg?C.danger:C.accent,fontWeight:700,marginTop:4}}>{fmt(a.date)}{a.time&&` ${a.time}`} — {d===0?"Bugün!":d===1?"Yarın!":`${d} gün sonra`}</div>
+          </div>
+          <button onClick={()=>delItem("appointments",a.id)} style={{background:"transparent",border:"none",color:C.danger,fontSize:16,cursor:"pointer"}}>✕</button>
+        </div>
+      </Card>;})}
+      </>}
+      {past.length>0&&<><div style={{fontSize:11,fontWeight:800,color:C.muted,marginTop:12,marginBottom:8}}>🗂 Geçmiş</div>{past.map(a=> <div key={a.id} style={{display:"flex",gap:10,alignItems:"center",padding:"9px 12px",marginBottom:6,borderRadius:12,background:C.card2,border:`1px solid ${C.border}`,opacity:0.6}}>
+        <span style={{fontSize:18}}>✅</span><div style={{flex:1}}><div style={{fontSize:11,fontWeight:700,color:C.muted}}>{a.title}</div><div style={{fontSize:10,color:C.muted}}>{fmt(a.date)}</div></div>
+        <button onClick={()=>delItem("appointments",a.id)} style={{background:"transparent",border:"none",color:C.danger,fontSize:14,cursor:"pointer"}}>✕</button>
+      </div>)}
+      </>}
+      {!upcoming.length&&!past.length&&!showAppt&&<div style={{textAlign:"center",color:C.muted,fontSize:12,padding:"24px 0"}}>Henüz randevu eklenmedi</div>}
+    </>}
+
+    {/* DOCTOR NOTES */}
+    {sec==="notes"&&<>
+      <div style={{background:C.infoDim,border:`1px solid ${C.info}44`,borderRadius:12,padding:"9px 12px",marginBottom:10,fontSize:10,color:C.muted,lineHeight:1.7}}>
+        📝 "3 ay sonra kontrole gel" gibi notları yazın. 7 gün kala her gün sesli uyarı alırsınız.
+      </div>
+      {showNote?<Card>
+        <div style={{fontSize:13,fontWeight:800,color:C.text,marginBottom:12}}>📝 Doktor Notu</div>
+        <Inp label="Doktor" value={noteF.doctor} onChange={v=>setNoteF(f=>({...f,doctor:v}))} placeholder="Dr. Ahmet Kaya" required/>
+        <Inp label="Hastalık" value={noteF.disease} onChange={v=>setNoteF(f=>({...f,disease:v}))} placeholder="Diyabet"/>
+        <Inp label="Tarih" value={noteF.date} onChange={v=>setNoteF(f=>({...f,date:v}))} type="date"/>
+        <div style={{marginBottom:10}}>
+          <div style={{fontSize:11,color:C.muted,marginBottom:4}}>Not <span style={{color:C.danger}}>*</span></div>
+          <textarea value={noteF.note} onChange={e=>setNoteF(f=>({...f,note:e.target.value}))} placeholder="3 ay sonra kontrole gel..." style={{width:"100%",background:C.bg,border:`1px solid ${noteF.note?C.accent:C.border}`,borderRadius:9,padding:"9px 12px",color:C.text,fontSize:12,outline:"none",boxSizing:"border-box",resize:"vertical",minHeight:70}}/>
+        </div>
+        <div style={{marginBottom:12}}>
+          <div style={{fontSize:11,color:C.muted,marginBottom:6}}>Kontrol Tarihi (Hatırlatıcı)</div>
+          <div style={{display:"flex",gap:5,flexWrap:"wrap",marginBottom:8}}>
+            {[{l:"1 Ay",v:"1"},{l:"2 Ay",v:"2"},{l:"3 Ay",v:"3"},{l:"6 Ay",v:"6"},{l:"1 Yıl",v:"12"}].map(o=> <button key={o.v} onClick={()=>setNoteF(f=>({...f,controlMonths:f.controlMonths===o.v?"":o.v}))} style={{padding:"6px 11px",borderRadius:8,border:`2px solid ${noteF.controlMonths===o.v?C.accent:C.border}`,background:noteF.controlMonths===o.v?C.accentDim:"transparent",color:noteF.controlMonths===o.v?C.accent:C.muted,fontSize:11,fontWeight:700,cursor:"pointer"}}>{o.l}</button>)}
+          </div>
+          {!noteF.controlMonths&&<input value={noteF.controlDate} onChange={e=>setNoteF(f=>({...f,controlDate:e.target.value}))} type="date" style={{width:"100%",background:C.bg,border:`1px solid ${noteF.controlDate?C.accent:C.border}`,borderRadius:9,padding:"9px 12px",color:C.text,fontSize:12,outline:"none",boxSizing:"border-box"}}/>}
+          {(noteF.controlMonths||noteF.controlDate)&&<div style={{marginTop:6,background:C.accentDim,border:`1px solid ${C.accent}44`,borderRadius:8,padding:"7px 10px",fontSize:10,color:C.accent}}>
+            ⏰ Kontrol: {noteF.controlMonths?fmt(addMonths(noteF.date,parseInt(noteF.controlMonths))):fmt(noteF.controlDate)} — 7 gün kala sesli uyarı
+          </div>}
+        </div>
+        <div style={{display:"flex",gap:8}}><Btn onClick={addNote} disabled={!noteF.doctor||!noteF.note} style={{flex:1}}>Kaydet</Btn><Btn onClick={()=>setShowNote(false)} color={C.border} outline style={{flex:1}}>İptal</Btn></div>
+      </Card>:<button onClick={()=>setShowNote(true)} style={{width:"100%",background:C.purpleDim,border:`1px dashed ${C.purple}`,borderRadius:14,padding:"12px",color:C.purple,fontSize:13,fontWeight:800,cursor:"pointer",marginBottom:10}}>+ Doktor Notu Ekle</button>}
+      {!(data.doctorNotes||[]).length&&!showNote&&<div style={{textAlign:"center",color:C.muted,fontSize:12,padding:"24px 0"}}>Henüz not eklenmedi</div>}
+      {[...(data.doctorNotes||[])].reverse().map(n=>{const d=daysUntil(n.controlDate),al=d!==null&&d>=0&&d<=7;return <Card key={n.id} warn={al}>
+        <div style={{display:"flex",justifyContent:"space-between"}}>
+          <div style={{flex:1,display:"flex",gap:10}}>
+            <span style={{fontSize:24}}>📝</span>
+            <div style={{flex:1}}>
+              <div style={{display:"flex",gap:5,alignItems:"center",marginBottom:3}}><div style={{fontSize:13,fontWeight:800,color:C.text}}>Dr. {n.doctor}</div>{n.disease&&<span style={{background:C.purpleDim,color:C.purple,borderRadius:4,padding:"1px 6px",fontSize:9,fontWeight:800}}>{n.disease}</span>}</div>
+              <div style={{fontSize:10,color:C.muted,marginBottom:6}}>{fmt(n.date)}</div>
+              <div style={{background:C.card2,borderRadius:8,padding:"7px 10px",fontSize:11,color:C.text,lineHeight:1.6,fontStyle:"italic",marginBottom:6}}>"{n.note}"</div>
+              {n.controlDate&&<div style={{display:"flex",gap:5,alignItems:"center",padding:"6px 10px",borderRadius:8,background:al?C.warnDim:C.accentDim,border:`1px solid ${al?C.warn:C.accent}44`}}>
+                <span>{al?"⚠️":"📅"}</span>
+                <div><div style={{fontSize:9,color:al?C.warn:C.accent,fontWeight:700}}>Kontrol Tarihi</div>
+                  <div style={{fontSize:11,color:C.text}}>{fmt(n.controlDate)}{d!==null&&d>=0&&<span style={{color:al?C.warn:C.accent,fontWeight:700,marginLeft:5}}>{d===0?"Bugün!":d===1?"Yarın!":`${d} gün`}</span>}{d!==null&&d<0&&<span style={{color:C.muted,fontSize:9,marginLeft:5}}>(Geçti)</span>}</div>
+                </div>
+              </div>}
+            </div>
+          </div>
+          <button onClick={()=>delItem("doctorNotes",n.id)} style={{background:"transparent",border:"none",color:C.danger,fontSize:16,cursor:"pointer"}}>✕</button>
+        </div>
+      </Card>;})}
+    </>}
+  </div>;
+}
+
+// ─── EMERGENCY ────────────────────────────────
+// ─── AI DOKTOR ASISTANI ───────────────────────
+const DAILY_TIPS = {
+  diyabet: [
+    "Öğünlerinizden 30 dakika sonra 15 dakika yürüyüş yapın — kan şekerini %10-15 düşürür.",
+    "Bugün su içmeyi unutmayın. Dehidrasyon kan şekerini yükseltir. Hedef: 8 bardak.",
+    "Kahvaltıyı atlamamaya özen gösterin. Açlık kan şekerini dengesizleştirir.",
+    "Beyaz ekmek yerine tam tahıllı tercih edin — glisemik indeksi çok daha düşük.",
+    "Stres kan şekerini yükseltebilir. Bugün 5 dk derin nefes egzersizi deneyin.",
+    "Ayak bakımınızı yapmayı unutmayın — diyabetik ayak komplikasyonları önlenebilir.",
+    "Gece ölçümünüzü aldınız mı? Uyku öncesi 100-140 arası idealdir.",
+  ],
+  hipertansiyon: [
+    "Tuz tüketiminizi azaltın. Günlük 2300mg (1 çay kaşığı) üzerinde gitmeyin.",
+    "Bugün muz veya avokado yiyin — potasyum tansiyonu düşürmeye yardımcı olur.",
+    "Kafein tüketimini sınırlayın. Günde 2 kap kahveden fazla tansiyonu etkileyebilir.",
+    "10 dakikalık sabah yürüyüşü sistolik basıncı 4-9 mmHg düşürebilir.",
+    "Sigara ve alkol tansiyonu direkt etkiler — bugün bir adım atın.",
+    "Tansiyon ölçümünüzü sabah ve akşam yapın — günlük takip önemli.",
+    "DASH diyeti deneyin: sebze, meyve, tam tahıl, az yağlı süt ürünleri.",
+  ],
+  genel: [
+    "Düzenli uyku immün sisteminizi ve metabolizmanızı güçlendirir. Hedef: 7-8 saat.",
+    "Bugün en az 8 bardak su içmeyi hedefleyin.",
+    "Hareketsiz kalmayın — her saat başı 2 dakika ayağa kalkın ve yürüyün.",
+    "Mevsim sebzeleri vitamin deposu. Bugün tabağınızın yarısı sebze olsun.",
+    "Pozitif düşünce bağışıklık sistemini güçlendirir. Bugün 3 şey için şükredin.",
+  ]
+};
+
+function getDailyTip(diseases) {
+  const hasD = diseases.some(d=>d.name.toLowerCase().includes("diyabet")||d.name.toLowerCase().includes("şeker"));
+  const hasH = diseases.some(d=>d.name.toLowerCase().includes("hipertansiyon")||d.name.toLowerCase().includes("tansiyon")||d.name.toLowerCase().includes("basınç"));
+  const pool = [...(hasD?DAILY_TIPS.diyabet:[]), ...(hasH?DAILY_TIPS.hipertansiyon:[]), ...DAILY_TIPS.genel];
+  const idx = new Date().getDate() % pool.length;
+  return pool[idx];
+}
+
+async function askDoctor(userMessage, profile, diseases, medications, glucoseLog) {
+  const latestGlucose = glucoseLog.slice(-3).map(r=>`${r.time}: ${r.value}mg/dL (${r.meal})`).join(", ");
+  const medList = medications.map(m=>`${m.name} ${m.dose}${m.disease?" ("+m.disease+")":""}`).join(", ");
+  const diseaseList = diseases.map(d=>d.name).join(", ")||"Belirtilmemiş";
+
+  const systemPrompt = `Sen deneyimli bir sağlık asistanısın. Kullanıcının kişisel sağlık verilerine göre bilgilendirici, samimi ve anlaşılır Türkçe cevaplar veriyorsun.
+
+KULLANICI PROFİLİ:
+- Ad: ${profile.name}, Yaş: ${profile.age}, Kan grubu: ${profile.bloodType}
+- Kilo: ${profile.weight}kg, Boy: ${profile.height}cm
+- Tanılı hastalıklar: ${diseaseList}
+- Kullandığı ilaçlar: ${medList||"Belirtilmemiş"}
+- Son kan şekeri ölçümleri: ${latestGlucose||"Ölçüm yok"}
+
+KURALLAR:
+1. Her zaman "Doktorunuza danışın" veya "Bu bir tıbbi tavsiye değildir" uyarısını ekle
+2. Kişisel verilerini kullanarak kişiselleştirilmiş cevap ver
+3. Bilimsel kaynaklara dayalı, güncel tıbbi bilgi ver
+4. Acil durumlarda mutlaka 112'yi veya doktoru arayın de
+5. Kısa, net ve anlaşılır cevaplar ver (max 3-4 paragraf)
+6. Türkçe yaz, tıbbi terimleri açıkla`;
+
+  const res = await fetch("https://api.anthropic.com/v1/messages", {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+      model:"claude-sonnet-4-20250514",
+      max_tokens:800,
+      system: systemPrompt,
+      messages:[{role:"user",content:userMessage}]
+    })
+  });
+  const d = await res.json();
+  return d.content?.[0]?.text || "Şu an cevap verilemiyor. Lütfen tekrar deneyin.";
+}
+
+function DoctorTab({data}){
+  const[messages,setMessages]=useState([]);
+  const[input,setInput]=useState("");
+  const[loading,setLoading]=useState(false);
+  const[dailyTip]=useState(()=>getDailyTip(data.diseases||[]));
+  const[showSuggestions,setShowSuggestions]=useState(true);
+  const endRef=useRef(null);
+
+  const SUGGESTIONS = [
+    "Kan şekerim bugün yüksek, ne yapmalıyım?",
+    "İlaçlarımı hangi sırayla almalıyım?",
+    "Diyabet için en iyi beslenme önerileri neler?",
+    "Tansiyon için evde ne yapabilirim?",
+    "Kan şekerimi düşürecek egzersizler neler?",
+    "İlaçlarımın yan etkileri neler olabilir?",
+  ];
+
+  useEffect(()=>{
+    endRef.current?.scrollIntoView({behavior:"smooth"});
+  },[messages,loading]);
+
+  // Welcome message on first load
+  useEffect(()=>{
+    const name = data.profile.name?.split(" ")[0] || "Merhaba";
+    const diseaseList = (data.diseases||[]).map(d=>d.name).join(", ");
+    setMessages([{
+      role:"assistant",
+      text:`Merhaba ${name}! 👋 Ben senin kişisel sağlık asistanınım.\n\n${diseaseList?`Profilinde **${diseaseList}** tanıları kayıtlı. Bu durumlarla ilgili sorularını yanıtlayabilirim.`:""}\n\n💊 İlaçların, 🩸 kan şekeri değerlerin ve sağlık verilerine göre kişiselleştirilmiş bilgiler verebilirim. Ne sormak istersin?`,
+      time: new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})
+    }]);
+  },[]);
+
+  const send = async(text) => {
+    const msg = (text||input).trim();
+    if(!msg||loading)return;
+    setInput("");setShowSuggestions(false);
+    const userMsg={role:"user",text:msg,time:new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})};
+    setMessages(prev=>[...prev,userMsg]);
+    setLoading(true);
+    try{
+      const reply = await askDoctor(msg, data.profile, data.diseases||[], data.medications||[], data.glucoseLog||[]);
+      setMessages(prev=>[...prev,{role:"assistant",text:reply,time:new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})}]);
+    }catch(e){
+      setMessages(prev=>[...prev,{role:"assistant",text:"Bağlantı hatası. İnternet bağlantınızı kontrol edip tekrar deneyin.",time:""}]);
+    }
+    setLoading(false);
+  };
+
+  const formatText=(t)=>{
+    return t.split("\n").map((line,i)=>{
+      const bold = line.replace(/\*\*(.*?)\*\*/g,(_,w)=>`<b>${w}</b>`);
+      return <div key={i} style={{marginBottom:line?4:8}} dangerouslySetInnerHTML={{__html:bold||"&nbsp;"}}/>;
+    });
+  };
+
+  return <div style={{display:"flex",flexDirection:"column",height:"calc(100vh - 140px)",padding:"0 0 0"}}>
+
+    {/* Günlük Tavsiye */}
+    <div style={{margin:"12px 14px 0",background:"linear-gradient(135deg,"+C.accent+"22,"+C.info+"22)",border:"1px solid "+C.accent+"44",borderRadius:16,padding:"12px 14px"}}>
+      <div style={{fontSize:10,fontWeight:800,color:C.accent,marginBottom:4}}>💡 GÜNÜN TAVSİYESİ</div>
+      <div style={{fontSize:12,color:C.text,lineHeight:1.6}}>{dailyTip}</div>
+    </div>
+
+    {/* Hızlı sorular */}
+    {showSuggestions&&<div style={{padding:"10px 14px 0",overflowX:"auto",display:"flex",gap:8,scrollbarWidth:"none"}}>
+      {SUGGESTIONS.map((s,i)=> <button key={i} onClick={()=>send(s)} style={{background:C.card2,border:"1px solid "+C.border,borderRadius:20,padding:"7px 13px",color:C.muted,fontSize:11,fontWeight:600,cursor:"pointer",whiteSpace:"nowrap",flexShrink:0}}>{s}</button>)}
+    </div>}
+
+    {/* Mesajlar */}
+    <div style={{flex:1,overflowY:"auto",padding:"12px 14px",display:"flex",flexDirection:"column",gap:12}}>
+      {messages.map((m,i)=>(
+        <div key={i} style={{display:"flex",justifyContent:m.role==="user"?"flex-end":"flex-start"}}>
+          {m.role==="assistant"&&<div style={{width:32,height:32,borderRadius:"50%",background:"linear-gradient(135deg,"+C.accent+","+C.info+")",display:"flex",alignItems:"center",justifyContent:"center",fontSize:16,flexShrink:0,marginRight:8,alignSelf:"flex-end"}}>🤖</div>}
+          <div style={{maxWidth:"80%"}}>
+            <div style={{background:m.role==="user"?C.accent:C.card2,borderRadius:m.role==="user"?"18px 18px 4px 18px":"18px 18px 18px 4px",padding:"11px 14px",color:m.role==="user"?"#000":C.text,fontSize:13,lineHeight:1.6,border:m.role==="assistant"?"1px solid "+C.border:"none"}}>
+              {formatText(m.text)}
+            </div>
+            {m.time&&<div style={{fontSize:9,color:C.muted,marginTop:3,textAlign:m.role==="user"?"right":"left"}}>{m.time}</div>}
+          </div>
+        </div>
+      ))}
+      {loading&&<div style={{display:"flex",gap:8,alignItems:"flex-end"}}>
+        <div style={{width:32,height:32,borderRadius:"50%",background:"linear-gradient(135deg,"+C.accent+","+C.info+")",display:"flex",alignItems:"center",justifyContent:"center",fontSize:16}}>🤖</div>
+        <div style={{background:C.card2,border:"1px solid "+C.border,borderRadius:"18px 18px 18px 4px",padding:"11px 16px",display:"flex",gap:5,alignItems:"center"}}>
+          {[0,1,2].map(i=> <div key={i} style={{width:7,height:7,borderRadius:"50%",background:C.accent,animation:`pulse ${0.5+i*0.15}s infinite`}}/>)}
+        </div>
+      </div>}
+      <div ref={endRef}/>
+    </div>
+
+    {/* Input */}
+    <div style={{padding:"10px 14px 14px",background:C.card+"ee",backdropFilter:"blur(10px)",borderTop:"1px solid "+C.border,display:"flex",gap:8,alignItems:"flex-end"}}>
+      <textarea
+        value={input}
+        onChange={e=>setInput(e.target.value)}
+        onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send();}}}
+        placeholder="Doktorunuza soru sorun..."
+        rows={1}
+        style={{flex:1,background:C.bg,border:"1px solid "+(input?C.accent:C.border),borderRadius:12,padding:"10px 13px",color:C.text,fontSize:13,outline:"none",resize:"none",maxHeight:100,lineHeight:1.5,boxSizing:"border-box"}}
+      />
+      <button onClick={()=>send()} disabled={!input.trim()||loading}
+        style={{width:44,height:44,borderRadius:12,background:input.trim()&&!loading?C.accent:"#1e304d",border:"none",color:input.trim()&&!loading?"#000":C.muted,fontSize:20,cursor:input.trim()&&!loading?"pointer":"not-allowed",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
+        {loading?"⏳":"➤"}
+      </button>
+    </div>
+  </div>;
+}
+
+// ─── ACİL KİŞİ KARTI (Düzenle/Sil) ──────────
+function ContactCard({contact,index,data,setData}){
+  const[editing,setEditing]=useState(false);
+  const[name,setName]=useState(contact.name);
+  const[phone,setPhone]=useState(contact.phone);
+  const[relation,setRelation]=useState(contact.relation||"");
+
+  const save=()=>{
+    if(!name.trim()||!phone.trim())return;
+    const updated={...data,emergencyContacts:data.emergencyContacts.map(c=>c.id===contact.id?{...c,name,phone,relation}:c)};
+    setData(updated);saveData(updated);setEditing(false);
+  };
+  const del=()=>{
+    if(!window.confirm(name+" kişisini silmek istiyor musunuz?"))return;
+    const updated={...data,emergencyContacts:data.emergencyContacts.filter(c=>c.id!==contact.id)};
+    setData(updated);saveData(updated);
+  };
+
+  if(editing) return <Card>
+    <div style={{fontSize:12,fontWeight:800,color:C.accent,marginBottom:10}}>✏ Kişiyi Düzenle</div>
+    {[["Ad Soyad",name,setName,"text"],["Telefon",phone,setPhone,"tel"],["Yakınlık",relation,setRelation,"text"]].map(([l,v,fn,tp])=>(
+      <div key={l} style={{marginBottom:8}}>
+        <div style={{fontSize:10,color:C.muted,marginBottom:3}}>{l}</div>
+        <input value={v} onChange={e=>fn(e.target.value)} type={tp}
+          style={{width:"100%",background:C.bg,border:"1px solid "+(v?C.accent:C.border),borderRadius:8,padding:"9px 11px",color:C.text,fontSize:13,outline:"none",boxSizing:"border-box"}}/>
+      </div>
+    ))}
+    <div style={{display:"flex",gap:6,marginTop:4}}>
+      <button onClick={save} disabled={!name.trim()||!phone.trim()} style={{flex:2,background:name.trim()&&phone.trim()?C.accent:"#1e304d",border:"none",borderRadius:10,padding:"10px",color:name.trim()&&phone.trim()?"#000":C.muted,fontWeight:800,fontSize:13,cursor:"pointer"}}>✓ Kaydet</button>
+      <button onClick={()=>setEditing(false)} style={{flex:1,background:"transparent",border:"1px solid "+C.border,borderRadius:10,padding:"10px",color:C.muted,fontSize:12,cursor:"pointer"}}>İptal</button>
+    </div>
+  </Card>;
+
+  return <Card>
+    <div style={{display:"flex",gap:10,alignItems:"center"}}>
+      <div style={{width:38,height:38,borderRadius:10,background:C.dangerDim,display:"flex",alignItems:"center",justifyContent:"center",fontSize:18,flexShrink:0}}>{index===0?"👑":"👤"}</div>
+      <div style={{flex:1,minWidth:0}}>
+        <div style={{fontSize:12,fontWeight:700,color:C.text}}>{index+1}. {contact.name}</div>
+        <div style={{fontSize:10,color:C.muted}}>{contact.relation} · {contact.phone}</div>
+      </div>
+      <div style={{display:"flex",gap:5,flexShrink:0}}>
+        <button onClick={()=>{resumeA();window.open("tel:"+contact.phone);}} style={{background:C.accentDim,border:"1px solid "+C.accent,borderRadius:8,padding:"6px 10px",color:C.accent,fontSize:11,fontWeight:700,cursor:"pointer"}}>📞</button>
+        <button onClick={()=>setEditing(true)} style={{background:C.infoDim,border:"1px solid "+C.info,borderRadius:8,padding:"6px 10px",color:C.info,fontSize:11,fontWeight:700,cursor:"pointer"}}>✏</button>
+        <button onClick={del} style={{background:C.dangerDim,border:"1px solid "+C.danger,borderRadius:8,padding:"6px 10px",color:C.danger,fontSize:11,fontWeight:700,cursor:"pointer"}}>🗑</button>
+      </div>
+    </div>
+  </Card>;
+}
+
+// ─── PROFİL DÜZENLEME TAB ─────────────────────
+function ProfileEditTab({data,setData,onClose}){
+  const p=data.profile;
+  const[nm,setNm]=useState(p.name||"");
+  const[ag,setAg]=useState(String(p.age||""));
+  const[bt,setBt]=useState(p.bloodType||"A+");
+  const[wt,setWt]=useState(String(p.weight||""));
+  const[ht,setHt]=useState(String(p.height||""));
+  const BT=["A+","A-","B+","B-","AB+","AB-","0+","0-"];
+  const ok=nm.trim()&&ag&&wt&&ht;
+  const save=()=>{
+    if(!ok)return;
+    const updated={...data,profile:{name:nm,age:parseInt(ag),bloodType:bt,weight:parseInt(wt),height:parseInt(ht)}};
+    setData(updated);saveData(updated);onClose();
+  };
+  return <div style={{background:C.bg,position:"fixed",inset:0,zIndex:200,overflowY:"auto",padding:"0 0 100px"}}>
+    <div style={{background:C.card,borderBottom:"1px solid "+C.border,padding:"16px 20px",display:"flex",alignItems:"center",gap:12}}>
+      <button onClick={onClose} style={{background:"transparent",border:"none",color:C.muted,fontSize:22,cursor:"pointer"}}>←</button>
+      <div style={{fontSize:16,fontWeight:900,color:C.text}}>Profil Düzenle</div>
+    </div>
+    <div style={{padding:"20px 16px"}}>
+      {[["Ad Soyad",nm,setNm,"text"],["Yaş",ag,setAg,"number"],["Kilo (kg)",wt,setWt,"number"],["Boy (cm)",ht,setHt,"number"]].map(([l,v,fn,tp])=>(
+        <div key={l} style={{marginBottom:12}}>
+          <div style={{fontSize:11,color:C.muted,marginBottom:4}}>{l}</div>
+          <input value={v} onChange={e=>fn(e.target.value)} type={tp}
+            style={{width:"100%",background:C.bg,border:"1px solid "+(v?C.accent:C.border),borderRadius:10,padding:"11px 13px",color:C.text,fontSize:14,outline:"none",boxSizing:"border-box"}}/>
+        </div>
+      ))}
+      <div style={{marginBottom:20}}>
+        <div style={{fontSize:11,color:C.muted,marginBottom:6}}>Kan Grubu</div>
+        <div style={{display:"flex",flexWrap:"wrap",gap:6}}>
+          {BT.map(b=> <button key={b} onClick={()=>setBt(b)} style={{padding:"8px 14px",borderRadius:10,border:"2px solid "+(bt===b?C.accent:C.border),background:bt===b?C.accentDim:"transparent",color:bt===b?C.accent:C.muted,fontSize:13,fontWeight:700,cursor:"pointer"}}>{b}</button>)}
+        </div>
+      </div>
+      <button onClick={save} disabled={!ok} style={{width:"100%",background:ok?C.accent:"#1e304d",border:"none",borderRadius:14,padding:"15px",color:ok?"#000":C.muted,fontWeight:900,fontSize:15,cursor:ok?"pointer":"not-allowed"}}>
+        ✓ Kaydet
+      </button>
+    </div>
+  </div>;
+}
+
+// ─── ACİL TAB (Konum Destekli) ────────────────
+function EmergencyTab({data,setData}){
+  const[calling,setCalling]=useState(false);
+  const[idx,setIdx]=useState(0);
+  const[status,setStatus]=useState("");
+  const[showAdd,setShowAdd]=useState(false);
+  const[cF,setCF]=useState({name:"",phone:"",relation:""});
+  const[sec,setSec]=useState("contacts");
+  const[locState,setLocState]=useState("idle"); // idle|loading|done|denied
+  const[hospitals,setHospitals]=useState(data.nearbyHospitals||[]);
+  const[pharmacies,setPharmacies]=useState(data.nearbyPharmacies||[]);
+  const[locMsg,setLocMsg]=useState("");
+
+  useEffect(()=>{
+    if(!calling)return;
+    const c=data.emergencyContacts[idx];
+    if(!c){setStatus("Tüm kişiler arandı.");setCalling(false);return;}
+    setStatus("📞 Arıyor: "+c.name);speak(c.name+" aranıyor.");
+    const t=setTimeout(()=>{if(idx+1<data.emergencyContacts.length)setIdx(i=>i+1);else{setStatus("Yanıt alınamadı.");setCalling(false);}},5000);
+    return()=>clearTimeout(t);
+  },[calling,idx]);
+
+  // Konum al ve Google Places ile yakın yerleri bul
+  const getLocation=()=>{
+    if(!navigator.geolocation){setLocMsg("Cihazınız konum desteklemiyor.");return;}
+    setLocState("loading");setLocMsg("Konum alınıyor...");
+    navigator.geolocation.getCurrentPosition(
+      pos=>{
+        const{latitude:lat,longitude:lng}=pos.coords;
+        setLocMsg("Konum alındı! Yakın yerler aranıyor...");
+        fetchNearby(lat,lng);
+      },
+      err=>{
+        setLocState("denied");
+        if(err.code===1) setLocMsg("Konum izni reddedildi. Ayarlardan izin verin.");
+        else setLocMsg("Konum alınamadı. İnternet bağlantınızı kontrol edin.");
+      },
+      {timeout:10000,enableHighAccuracy:true}
+    );
+  };
+
+  const fetchNearby=async(lat,lng)=>{
+    try{
+      // Google Places Nearby Search - hastaneler
+      const baseUrl=`https://maps.googleapis.com/maps/api/place/nearbysearch/json`;
+      const key=""; // API key gerekli - alternatif olarak Overpass API kullanıyoruz
+      
+      // Overpass API (ücretsiz, OpenStreetMap bazlı)
+      const overpassUrl="https://overpass-api.de/api/interpreter";
+      const rad=3000; // 3km radius
+      
+      // Hastaneler
+      const hQuery=`[out:json][timeout:10];(node["amenity"="hospital"](around:${rad},${lat},${lng});node["amenity"="clinic"](around:${rad},${lat},${lng}););out body 5;`;
+      const hRes=await fetch(overpassUrl,{method:"POST",body:hQuery});
+      const hData=await hRes.json();
+      
+      // Eczaneler
+      const pQuery=`[out:json][timeout:10];node["amenity"="pharmacy"](around:${rad},${lat},${lng});out body 5;`;
+      const pRes=await fetch(overpassUrl,{method:"POST",body:pQuery});
+      const pData=await pRes.json();
+
+      const calcDist=(lat2,lng2)=>{
+        const R=6371,dLat=(lat2-lat)*Math.PI/180,dLon=(lng2-lng)*Math.PI/180;
+        const a=Math.sin(dLat/2)**2+Math.cos(lat*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
+        return(R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a))*1000).toFixed(0);
+      };
+
+      const newH=(hData.elements||[]).slice(0,5).map(e=>({
+        name:e.tags?.name||e.tags?.["name:tr"]||"Hastane",
+        address:(e.tags?.["addr:street"]||"")+" "+(e.tags?.["addr:housenumber"]||""),
+        phone:e.tags?.phone||e.tags?.["contact:phone"]||"",
+        dist:calcDist(e.lat,e.lon)+" m",
+        emergency:true,
+        lat:e.lat,lng:e.lon
+      })).sort((a,b)=>parseInt(a.dist)-parseInt(b.dist));
+
+      const newP=(pData.elements||[]).slice(0,5).map(e=>({
+        name:e.tags?.name||e.tags?.["name:tr"]||"Eczane",
+        address:(e.tags?.["addr:street"]||"")+" "+(e.tags?.["addr:housenumber"]||""),
+        phone:e.tags?.phone||e.tags?.["contact:phone"]||"",
+        dist:calcDist(e.lat,e.lon)+" m",
+        open247:e.tags?.opening_hours==="24/7",
+        lat:e.lat,lng:e.lon
+      })).sort((a,b)=>parseInt(a.dist)-parseInt(b.dist));
+
+      if(newH.length>0)setHospitals(newH);
+      if(newP.length>0)setPharmacies(newP);
+      
+      const updated={...data,nearbyHospitals:newH.length>0?newH:data.nearbyHospitals,nearbyPharmacies:newP.length>0?newP:data.nearbyPharmacies};
+      setData(updated);saveData(updated);
+      setLocState("done");
+      setLocMsg(`✓ ${newH.length} hastane, ${newP.length} eczane bulundu`);
+    }catch(e){
+      setLocState("done");
+      setLocMsg("Yakın yerler yüklenemedi, varsayılan liste gösteriliyor.");
+    }
+  };
+
+  const addC=()=>{if(!cF.name.trim()||!cF.phone.trim())return;const updated={...data,emergencyContacts:[...data.emergencyContacts,{id:Date.now(),...cF}]};setData(updated);saveData(updated);setCF({name:"",phone:"",relation:""});setShowAdd(false);};
+
+  const openMap=(name,lat,lng)=>{
+    if(lat&&lng) window.open(`https://maps.google.com/?q=${lat},${lng}`,"_blank");
+    else window.open(`https://maps.google.com/?q=${encodeURIComponent(name)}`,"_blank");
+  };
+
+  return <div style={{padding:"0 14px 24px"}}>
+    <button onClick={()=>{resumeA();window.open("tel:112");}} style={{width:"100%",background:"linear-gradient(135deg,"+C.danger+",#cc0022)",border:"none",borderRadius:18,padding:"18px",cursor:"pointer",marginBottom:12,textAlign:"center"}}>
+      <div style={{fontSize:34}}>🆘</div>
+      <div style={{fontSize:20,fontWeight:900,color:"#fff",marginTop:4}}>112 – ACİL YARDIM</div>
+      <div style={{fontSize:11,color:"#ffaaaa",marginTop:3}}>Ambulans / İtfaiye / Polis</div>
+    </button>
+
+    {calling?<Card danger>
+      <div style={{fontSize:13,fontWeight:800,color:C.danger,marginBottom:6}}>🔴 Sıralı Arama</div>
+      <div style={{fontSize:13,color:C.text,marginBottom:8}}>{status}</div>
+      <div style={{display:"flex",gap:5,marginBottom:10}}>{data.emergencyContacts.map((c,i)=> <div key={c.id} style={{flex:1,height:5,borderRadius:3,background:i<idx?C.accent:i===idx?C.danger:C.faint}}/>)}</div>
+      <Btn onClick={()=>setCalling(false)} color={C.danger} outline style={{width:"100%"}}>Aramayı Durdur</Btn>
+    </Card>:<button onClick={()=>{resumeA();setCalling(true);setIdx(0);}} style={{width:"100%",background:C.warn+"20",border:"2px solid "+C.warn,borderRadius:14,padding:"14px",color:C.warn,fontSize:13,fontWeight:800,cursor:"pointer",marginBottom:12}}>📞 Acil Kişileri Sırayla Ara</button>}
+
+    <div style={{display:"flex",gap:5,marginBottom:12}}>{[{k:"contacts",l:"Kişiler"},{k:"hospitals",l:"Hastaneler"},{k:"pharmacies",l:"Eczaneler"}].map(s=> <button key={s.k} onClick={()=>setSec(s.k)} style={{flex:1,padding:"8px",borderRadius:10,border:"2px solid "+(sec===s.k?C.accent:C.border),background:sec===s.k?C.accentDim:"transparent",color:sec===s.k?C.accent:C.muted,fontSize:11,fontWeight:700,cursor:"pointer"}}>{s.l}</button>)}</div>
+
+    {sec==="contacts"&&<>
+      {showAdd?<Card>
+        <div style={{fontSize:13,fontWeight:800,color:C.text,marginBottom:10}}>Kişi Ekle</div>
+        <Inp label="Ad Soyad" value={cF.name} onChange={v=>setCF(f=>({...f,name:v}))} placeholder="Fatma Yılmaz" required/>
+        <Inp label="Telefon" value={cF.phone} onChange={v=>setCF(f=>({...f,phone:v}))} placeholder="05321234567" type="tel" required/>
+        <Inp label="Yakınlık" value={cF.relation} onChange={v=>setCF(f=>({...f,relation:v}))} placeholder="Eş, Çocuk, Doktor"/>
+        <div style={{display:"flex",gap:8}}><Btn onClick={addC} style={{flex:1}}>Kaydet</Btn><Btn onClick={()=>setShowAdd(false)} color={C.border} outline style={{flex:1}}>İptal</Btn></div>
+      </Card>:<button onClick={()=>setShowAdd(true)} style={{width:"100%",background:"transparent",border:"1px dashed "+C.accent,borderRadius:12,padding:"10px",color:C.accent,fontSize:12,fontWeight:700,cursor:"pointer",marginBottom:10}}>+ Acil Kişi Ekle</button>}
+      {data.emergencyContacts.map((c,i)=> <ContactCard key={c.id} contact={c} index={i} data={data} setData={setData}/>)}
+    </>}
+
+    {(sec==="hospitals"||sec==="pharmacies")&&<>
+      {/* Konum butonu */}
+      <div style={{marginBottom:12}}>
+        {locState==="idle"&&<button onClick={getLocation} style={{width:"100%",background:C.infoDim,border:"1px solid "+C.info,borderRadius:12,padding:"12px 16px",color:C.info,fontWeight:800,fontSize:13,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",gap:8}}>
+          📍 Konumuma Göre Yakın Yerleri Bul
+        </button>}
+        {locState==="loading"&&<div style={{textAlign:"center",padding:"12px",background:C.infoDim,borderRadius:12,fontSize:12,color:C.info}}>
+          ⏳ {locMsg}
+        </div>}
+        {locState==="done"&&<div style={{textAlign:"center",padding:"10px",background:C.accentDim,border:"1px solid "+C.accent+"44",borderRadius:12,fontSize:11,color:C.accent}}>
+          ✅ {locMsg}
+        </div>}
+        {locState==="denied"&&<div style={{padding:"10px 14px",background:C.warnDim,border:"1px solid "+C.warn+"44",borderRadius:12,fontSize:11,color:C.warn,lineHeight:1.7}}>
+          ⚠ {locMsg}<br/>
+          <button onClick={getLocation} style={{marginTop:6,background:"transparent",border:"1px solid "+C.warn,borderRadius:8,padding:"5px 12px",color:C.warn,fontSize:11,cursor:"pointer"}}>Tekrar Dene</button>
+        </div>}
+      </div>
+
+      {sec==="hospitals"&&(hospitals.length>0?hospitals:data.nearbyHospitals).map((h,i)=> <Card key={i} danger={h.emergency}>
+        <div style={{display:"flex",gap:10}}>
+          <span style={{fontSize:26}}>{h.emergency?"🏥":"🏨"}</span>
+          <div style={{flex:1}}>
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start"}}>
+              <div style={{fontSize:12,fontWeight:800,color:C.text,flex:1,marginRight:8}}>{h.name}</div>
+              {h.emergency&&<Badge text="ACİL" color={C.danger}/>}
+            </div>
+            {h.address&&<div style={{fontSize:10,color:C.muted,marginTop:2}}>{h.address.trim()||"—"}</div>}
+            <div style={{fontSize:11,color:C.accent,marginTop:2}}>📍 {h.dist}</div>
+            <div style={{display:"flex",gap:8,marginTop:8}}>
+              {h.phone&&<button onClick={()=>{resumeA();window.open("tel:"+h.phone);}} style={{background:C.dangerDim,border:"1px solid "+C.danger,borderRadius:8,padding:"6px 12px",color:C.danger,fontSize:10,fontWeight:800,cursor:"pointer"}}>📞 Ara</button>}
+              <button onClick={()=>openMap(h.name,h.lat,h.lng)} style={{background:C.infoDim,border:"1px solid "+C.info,borderRadius:8,padding:"6px 12px",color:C.info,fontSize:10,fontWeight:800,cursor:"pointer"}}>🗺 Harita</button>
+            </div>
+          </div>
+        </div>
+      </Card>)}
+
+      {sec==="pharmacies"&&(pharmacies.length>0?pharmacies:data.nearbyPharmacies).map((p,i)=> <Card key={i}>
+        <div style={{display:"flex",gap:10}}>
+          <span style={{fontSize:26}}>💊</span>
+          <div style={{flex:1}}>
+            <div style={{display:"flex",justifyContent:"space-between"}}>
+              <div style={{fontSize:12,fontWeight:800,color:C.text}}>{p.name}</div>
+              {p.open247&&<Badge text="7/24" color={C.accent}/>}
+            </div>
+            {p.address&&<div style={{fontSize:10,color:C.muted,marginTop:2}}>{p.address.trim()||"—"}</div>}
+            <div style={{fontSize:11,color:C.accent,marginTop:2}}>📍 {p.dist}</div>
+            <div style={{display:"flex",gap:8,marginTop:8}}>
+              {p.phone&&<button onClick={()=>{resumeA();window.open("tel:"+p.phone);}} style={{background:C.accentDim,border:"1px solid "+C.accent,borderRadius:8,padding:"6px 12px",color:C.accent,fontSize:10,fontWeight:800,cursor:"pointer"}}>📞 Ara</button>}
+              <button onClick={()=>openMap(p.name,p.lat,p.lng)} style={{background:C.infoDim,border:"1px solid "+C.info,borderRadius:8,padding:"6px 12px",color:C.info,fontSize:10,fontWeight:800,cursor:"pointer"}}>🗺 Harita</button>
+            </div>
+          </div>
+        </div>
+      </Card>)}
+    </>}
+  </div>;
+}
+
+// ─── APP ──────────────────────────────────────
+
+function SetupFlow({onComplete}){
+  const[step,setStep]=useState(0);
+  const[nm,setNm]=useState(""); const[ag,setAg]=useState(""); const[bt,setBt]=useState("A+");
+  const[wt,setWt]=useState(""); const[ht,setHt]=useState("");
+  const[diseases,setDiseases]=useState([]);
+  const[dn,setDn]=useState(""); const[di,setDi]=useState("🫀");
+  const[meds,setMeds]=useState([]);
+  const[mn,setMn]=useState(""); const[md,setMd]=useState(""); const[mds,setMds]=useState("");
+  const[mc,setMc]=useState(C.accent); const[mts,setMts]=useState([]); const[ti,setTi]=useState("");
+  const[contacts,setContacts]=useState([]);
+  const[cn,setCn]=useState(""); const[cp,setCp]=useState(""); const[cr,setCr]=useState("");
+
+  const pOk=nm.trim()&&ag&&wt&&ht;
+  const BT=["A+","A-","B+","B-","AB+","AB-","0+","0-"];
+  const ICONS=["🫀","🧠","🫁","🩸","🦴","👁","🧬","💉","🤒","🩺"];
+  const COLS=[C.accent,C.info,C.warn,C.danger,C.purple];
+  const titles=["Profil","Hastaliklar","Ilaclar","Acil Kisiler"];
+
+  const addT=()=>{const t=ti.trim();if(!t||!/^\d{2}:\d{2}$/.test(t)||mts.includes(t))return;setMts(p=>[...p,t].sort());setTi("");};
+  const addM=()=>{if(!mn.trim()||!mts.length)return;setMeds(p=>[...p,{id:Date.now(),name:mn,dose:md,disease:mds,color:mc,times:mts,taken:[],stock:30}]);setMn("");setMd("");setMds("");setMc(C.accent);setMts([]);setTi("");};
+  const finish=()=>{
+    if(!meds.length)return;
+    const data={profile:{name:nm,age:parseInt(ag),bloodType:bt,weight:parseInt(wt),height:parseInt(ht)},
+      diseases,medications:meds,glucoseLog:[],emergencyContacts:contacts,
+      nearbyHospitals:DEMO.nearbyHospitals,nearbyPharmacies:DEMO.nearbyPharmacies,
+      prescriptions:[],appointments:[],doctorNotes:[],setupDone:true};
+    saveData(data);onComplete(data);
+  };
+
+  const s = (val,color=C.border) => ({width:"100%",background:C.bg,border:"1px solid "+(val?C.accent:color),borderRadius:10,padding:"11px 13px",color:C.text,fontSize:13,outline:"none",boxSizing:"border-box"});
+
+  return (
+    <div style={{background:C.bg,minHeight:"100vh",color:C.text,fontFamily:"'Segoe UI','SF Pro Display',system-ui,sans-serif",maxWidth:430,margin:"0 auto"}}>
+      <style>{"*{box-sizing:border-box}input,button,textarea{font-family:inherit}::-webkit-scrollbar{display:none}"}</style>
+      <div style={{background:C.card,borderBottom:"1px solid "+C.border,padding:"20px 20px 16px",position:"sticky",top:0,zIndex:10}}>
+        <div style={{fontSize:11,color:C.muted,marginBottom:6}}>Adim {step+1} / 4</div>
+        <div style={{display:"flex",gap:6,marginBottom:12}}>
+          {[0,1,2,3].map(i=> <div key={i} style={{flex:1,height:4,borderRadius:2,background:i<=step?C.accent:C.faint}}/>)}
+        </div>
+        <div style={{fontSize:17,fontWeight:900,color:C.text}}>{titles[step]}</div>
+        <div style={{fontSize:10,color:C.muted,marginTop:2}}><span style={{color:C.accent,fontWeight:700}}>MediCare</span><span style={{color:C.muted}}> AI</span></div>
+      </div>
+      <div style={{padding:"16px 16px 140px"}}>
+
+        {step===0&&(
+          <div>
+            <div style={{background:C.infoDim,border:"1px solid "+C.info+"44",borderRadius:12,padding:"10px 14px",marginBottom:14,fontSize:11,color:C.muted,lineHeight:1.6}}>Bilgileriniz yalnizca bu cihazda saklanir.</div>
+            {[["Ad Soyad",nm,setNm,"Ahmet Yilmaz","text"],["Yas",ag,setAg,"52","number"],["Kilo kg",wt,setWt,"82","number"],["Boy cm",ht,setHt,"175","number"]].map(([l,v,fn,ph,tp])=>(
+              <div key={l} style={{marginBottom:10}}>
+                <div style={{fontSize:11,color:C.muted,marginBottom:4}}>{l} <span style={{color:C.danger}}>*</span></div>
+                <input value={v} onChange={e=>fn(e.target.value)} placeholder={ph} type={tp} style={s(v)}/>
+              </div>
+            ))}
+            <div style={{marginBottom:12}}>
+              <div style={{fontSize:11,color:C.muted,marginBottom:6}}>Kan Grubu <span style={{color:C.danger}}>*</span></div>
+              <div style={{display:"flex",flexWrap:"wrap",gap:6}}>
+                {BT.map(b=> <button key={b} onClick={()=>setBt(b)} style={{padding:"8px 14px",borderRadius:10,border:"2px solid "+(bt===b?C.accent:C.border),background:bt===b?C.accentDim:"transparent",color:bt===b?C.accent:C.muted,fontSize:13,fontWeight:700,cursor:"pointer"}}>{b}</button>)}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {step===1&&(
+          <div>
+            {diseases.map(d=>(
+              <div key={d.id} style={{display:"flex",alignItems:"center",gap:12,padding:"12px",marginBottom:8,borderRadius:14,background:C.accentDim,border:"1px solid "+C.accent+"44"}}>
+                <span style={{fontSize:22}}>{d.icon}</span>
+                <div style={{flex:1,fontSize:13,fontWeight:800,color:C.text}}>{d.name}</div>
+                <button onClick={()=>setDiseases(p=>p.filter(x=>x.id!==d.id))} style={{background:"transparent",border:"none",color:C.danger,fontSize:20,cursor:"pointer"}}>✕</button>
+              </div>
+            ))}
+            <div style={{background:C.card2,border:"1px solid "+C.border,borderRadius:16,padding:"16px"}}>
+              <div style={{fontSize:13,fontWeight:800,color:C.text,marginBottom:12}}>+ Hastalik Ekle</div>
+              <div style={{marginBottom:10}}>
+                <div style={{fontSize:11,color:C.muted,marginBottom:4}}>Hastalik Adi</div>
+                <input value={dn} onChange={e=>setDn(e.target.value)} placeholder="Tip 2 Diyabet" style={s(dn)}/>
+              </div>
+              <div style={{marginBottom:12}}>
+                <div style={{fontSize:11,color:C.muted,marginBottom:6}}>Ikon</div>
+                <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
+                  {ICONS.map(ic=> <button key={ic} onClick={()=>setDi(ic)} style={{width:36,height:36,borderRadius:10,border:"2px solid "+(di===ic?C.accent:C.border),background:di===ic?C.accentDim:"transparent",fontSize:18,cursor:"pointer"}}>{ic}</button>)}
+                </div>
+              </div>
+              <button onClick={()=>{if(!dn.trim())return;setDiseases(p=>[...p,{id:Date.now(),name:dn,icon:di,color:C.accent}]);setDn("");setDi("🫀");}} style={{width:"100%",background:"transparent",border:"2px solid "+C.accent,borderRadius:12,padding:"12px",color:C.accent,fontWeight:800,fontSize:13,cursor:"pointer"}}>+ Listeye Ekle</button>
+            </div>
+          </div>
+        )}
+
+        {step===2&&(
+          <div>
+            {!meds.length&&<div style={{background:C.dangerDim,border:"1px solid "+C.danger,borderRadius:12,padding:"12px 14px",marginBottom:12,fontSize:12,color:C.danger,fontWeight:700}}>En az 1 ilac eklemelisiniz.</div>}
+            {meds.map(m=>(
+              <div key={m.id} style={{display:"flex",gap:12,padding:"12px",marginBottom:8,borderRadius:14,background:m.color+"18",border:"1px solid "+m.color+"44"}}>
+                <span style={{fontSize:22}}>💊</span>
+                <div style={{flex:1}}>
+                  <div style={{fontSize:13,fontWeight:800,color:C.text}}>{m.name} <span style={{color:C.muted,fontSize:11}}>{m.dose}</span></div>
+                  {m.disease&&<div style={{fontSize:10,color:m.color,marginTop:2}}>{m.disease}</div>}
+                  <div style={{display:"flex",flexWrap:"wrap",gap:4,marginTop:4}}>{m.times.map(t=> <span key={t} style={{background:m.color+"22",color:m.color,borderRadius:8,padding:"2px 8px",fontSize:10,fontWeight:700}}>⏰ {t}</span>)}</div>
+                </div>
+                <button onClick={()=>setMeds(p=>p.filter(x=>x.id!==m.id))} style={{background:"transparent",border:"none",color:C.danger,fontSize:20,cursor:"pointer"}}>✕</button>
+              </div>
+            ))}
+            <div style={{background:C.card2,border:"1px solid "+C.border,borderRadius:16,padding:"16px"}}>
+              <div style={{fontSize:13,fontWeight:800,color:C.text,marginBottom:12}}>+ Ilac Ekle</div>
+              {[["Ilac Adi",mn,setMn,"Metformin",true],["Dozu",md,setMd,"500mg"],["Hastalik",mds,setMds,"Diyabet"]].map(([l,v,fn,ph,req])=>(
+                <div key={l} style={{marginBottom:10}}>
+                  <div style={{fontSize:11,color:C.muted,marginBottom:4}}>{l}{req&&<span style={{color:C.danger}}> *</span>}</div>
+                  <input value={v} onChange={e=>fn(e.target.value)} placeholder={ph} style={s(v)}/>
+                </div>
+              ))}
+              <div style={{marginBottom:12}}>
+                <div style={{fontSize:11,color:C.muted,marginBottom:6}}>Saatler <span style={{color:C.danger}}>*</span></div>
+                <div style={{display:"flex",gap:8,marginBottom:8}}>
+                  <input value={ti} onChange={e=>setTi(e.target.value)} type="time" style={{flex:1,background:C.bg,border:"1px solid "+C.border,borderRadius:10,padding:"10px 12px",color:C.text,fontSize:13,outline:"none"}}/>
+                  <button onClick={addT} style={{background:C.accent,border:"none",borderRadius:10,padding:"10px 16px",color:"#000",fontWeight:800,cursor:"pointer"}}>+ Ekle</button>
+                </div>
+                {mts.length>0
+                  ?<div style={{display:"flex",flexWrap:"wrap",gap:5}}>{mts.map(t=> <span key={t} onClick={()=>setMts(p=>p.filter(x=>x!==t))} style={{background:C.accentDim,color:C.accent,border:"1px solid "+C.accent+"44",borderRadius:8,padding:"5px 10px",fontSize:11,fontWeight:700,cursor:"pointer"}}>⏰ {t} ✕</span>)}</div>
+                  :<div style={{fontSize:10,color:C.muted}}>Saat secip Ekle butonuna basin</div>
+                }
+              </div>
+              <div style={{marginBottom:12}}>
+                <div style={{fontSize:11,color:C.muted,marginBottom:6}}>Renk</div>
+                <div style={{display:"flex",gap:8}}>{COLS.map(col=> <div key={col} onClick={()=>setMc(col)} style={{width:28,height:28,borderRadius:"50%",background:col,cursor:"pointer",border:"3px solid "+(mc===col?C.text:"transparent")}}/>)}</div>
+              </div>
+              <button onClick={addM} disabled={!mn.trim()||!mts.length} style={{width:"100%",background:"transparent",border:"2px solid "+(mn.trim()&&mts.length?C.accent:C.faint),borderRadius:12,padding:"12px",color:mn.trim()&&mts.length?C.accent:C.muted,fontWeight:800,fontSize:13,cursor:mn.trim()&&mts.length?"pointer":"not-allowed"}}>+ Ilac Listesine Ekle</button>
+            </div>
+          </div>
+        )}
+
+        {step===3&&(
+          <div>
+            <div style={{background:C.warnDim,border:"1px solid "+C.warn+"44",borderRadius:12,padding:"10px 14px",marginBottom:14,fontSize:11,color:C.muted,lineHeight:1.6}}>Acil durumda bu kisiler sirayla aranir.</div>
+            {contacts.map((c,i)=>(
+              <div key={c.id} style={{display:"flex",gap:12,alignItems:"center",padding:"12px",marginBottom:8,borderRadius:14,background:C.card2,border:"1px solid "+C.border}}>
+                <span style={{fontSize:22}}>{i===0?"👑":"👤"}</span>
+                <div style={{flex:1}}>
+                  <div style={{fontSize:13,fontWeight:800,color:C.text}}>{i+1}. {c.name}</div>
+                  <div style={{fontSize:11,color:C.muted}}>{c.relation} - {c.phone}</div>
+                </div>
+                <button onClick={()=>setContacts(p=>p.filter(x=>x.id!==c.id))} style={{background:"transparent",border:"none",color:C.danger,fontSize:20,cursor:"pointer"}}>✕</button>
+              </div>
+            ))}
+            <div style={{background:C.card2,border:"1px solid "+C.border,borderRadius:16,padding:"16px"}}>
+              <div style={{fontSize:13,fontWeight:800,color:C.text,marginBottom:12}}>+ Kisi Ekle</div>
+              {[["Ad Soyad",cn,setCn,"Fatma Yilmaz","text"],["Telefon",cp,setCp,"05321234567","tel"],["Yakinlik",cr,setCr,"Es, Cocuk, Doktor","text"]].map(([l,v,fn,ph,tp])=>(
+                <div key={l} style={{marginBottom:10}}>
+                  <div style={{fontSize:11,color:C.muted,marginBottom:4}}>{l}</div>
+                  <input value={v} onChange={e=>fn(e.target.value)} placeholder={ph} type={tp} style={s(v)}/>
+                </div>
+              ))}
+              <button onClick={()=>{if(!cn.trim()||!cp.trim())return;setContacts(p=>[...p,{id:Date.now(),name:cn,phone:cp,relation:cr}]);setCn("");setCp("");setCr("");}} style={{width:"100%",background:"transparent",border:"2px solid "+C.accent,borderRadius:12,padding:"12px",color:C.accent,fontWeight:800,fontSize:13,cursor:"pointer"}}>+ Listeye Ekle</button>
+            </div>
+          </div>
+        )}
+
+      </div>
+      <div style={{position:"fixed",bottom:0,left:"50%",transform:"translateX(-50%)",width:"100%",maxWidth:430,background:C.card+"f8",backdropFilter:"blur(16px)",borderTop:"1px solid "+C.border,padding:"14px 16px 28px",display:"flex",gap:10}}>
+        {step>0&&<button onClick={()=>setStep(s=>s-1)} style={{flex:1,background:"transparent",border:"2px solid "+C.border,borderRadius:14,padding:"14px",color:C.muted,fontWeight:800,fontSize:14,cursor:"pointer"}}>← Geri</button>}
+        {step<3
+          ?<button onClick={()=>{if(step===0&&!pOk)return;setStep(s=>s+1);}} style={{flex:2,background:step===0&&!pOk?C.faint:C.accent,border:"none",borderRadius:14,padding:"14px",color:step===0&&!pOk?C.muted:"#000",fontWeight:900,fontSize:15,cursor:step===0&&!pOk?"not-allowed":"pointer"}}>{step===0&&!pOk?"Bilgileri Doldurun":"Ileri →"}</button>
+          :<button onClick={finish} disabled={!meds.length} style={{flex:2,background:meds.length?"linear-gradient(135deg,#00e5b4,#3d9eff)":"#1e304d",border:"none",borderRadius:14,padding:"14px",color:meds.length?"#000":C.muted,fontWeight:900,fontSize:15,cursor:meds.length?"pointer":"not-allowed"}}>{meds.length?"✅ Kurulumu Tamamla":"Ilac Eklenmeli"}</button>
+        }
+      </div>
+    </div>
+  );
+}
+
+function App(){
+  const[data,setData]=useState(loadData);
+  const[tab,setTab]=useState("home");
+  const[clock,setClock]=useState(()=>new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"}));
+  const[showProfileEdit,setShowProfileEdit]=useState(false);
+  const[isDark,setIsDark]=useState(true);
+  const theme = isDark ? DARK_THEME : LIGHT_THEME;
+  useEffect(()=>{ document.body.style.background=theme.bg; document.body.style.color=theme.text; },[isDark]);
+  const missedCnt=getMedSlots(data.medications).filter(s=>["missed","missed_recent"].includes(s.status)).length;
+  const dueCnt=getMedSlots(data.medications).filter(s=>s.status==="due_now").length;
+  const recBadge=data.doctorNotes.filter(n=>{const d=daysUntil(n.controlDate);return d!==null&&d>=0&&d<=7;}).length+data.medications.filter(m=>{const d=calcDays(m);return d!==null&&d<=7;}).length;
+
+  useEffect(()=>{
+    const t=setInterval(()=>setClock(new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})),15000);
+    return()=>clearInterval(t);
+  },[]);
+
+  // AFTER all hooks - safe conditional render
+  if(!data.setupDone){
+    return <SetupFlow onComplete={d=>{setData(d);saveData(d);}}/>;
+  }
+
+  return <div style={{background:theme.bg,minHeight:"100vh",color:theme.text,fontFamily:"'Segoe UI','SF Pro Display',system-ui,sans-serif",maxWidth:430,margin:"0 auto",paddingBottom:76,transition:"background 0.3s,color 0.3s"}}>
+    <style>{"*{box-sizing:border-box}input,button,textarea,select{font-family:inherit}::-webkit-scrollbar{display:none}@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}"}</style>
+    {showProfileEdit&&<ProfileEditTab data={data} setData={setData} onClose={()=>setShowProfileEdit(false)} theme={theme}/>}
+
+    {/* HEADER */}
+    <div style={{background:theme.card,borderBottom:"1px solid "+theme.border,padding:"12px 18px 10px",display:"flex",alignItems:"center",justifyContent:"space-between",boxShadow:theme.shadow}}>
+      <div style={{display:"flex",alignItems:"center",gap:10}}>
+        <div style={{width:36,height:36,borderRadius:10,background:theme.gradMain,display:"flex",alignItems:"center",justifyContent:"center",fontSize:20,boxShadow:"0 2px 8px rgba(167,139,250,0.4)"}}>✨</div>
+        <div>
+          <div style={{fontSize:18,fontWeight:900,letterSpacing:-0.5}}>
+            <span style={{color:theme.accent}}>MediCare</span><span style={{color:theme.text}}> AI</span>
+          </div>
+          <div style={{fontSize:9,color:theme.muted,marginTop:-1}}>{APP_TAGLINE}</div>
+        </div>
+      </div>
+      <div style={{display:"flex",gap:8,alignItems:"center"}}>
+        {/* Tema toggle */}
+        <button onClick={()=>setIsDark(d=>!d)} style={{width:36,height:36,borderRadius:10,background:theme.card2,border:"1px solid "+theme.border,color:theme.muted,fontSize:18,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center"}}>
+          {isDark?"☀️":"🌙"}
+        </button>
+        {/* Profil butonu */}
+        <button onClick={()=>setShowProfileEdit(true)} style={{background:theme.card2,border:"1px solid "+theme.border,borderRadius:12,padding:"6px 11px",cursor:"pointer",textAlign:"right"}}>
+          <div style={{fontSize:11,fontWeight:800,color:theme.text}}>{data.profile.name?.split(" ")[0]||"Profil"}</div>
+          <div style={{fontSize:9,color:theme.accent}}>{data.profile.bloodType} · {data.medications.length} ilaç ✏</div>
+        </button>
+      </div>
+    </div>
+    <div>
+      {tab==="home"&&<HomeTab data={data} setData={setData} setTab={setTab} theme={theme}/>}
+      {tab==="glucose"&&<GlucoseTab data={data} setData={setData} theme={theme}/>}
+      {tab==="meds"&&<MedsTab data={data} setData={setData} theme={theme}/>}
+      {tab==="doctor"&&<DoctorTab data={data} theme={theme}/>}
+      {tab==="emergency"&&<EmergencyTab data={data} setData={setData} theme={theme}/>}
+    </div>
+    <div style={{position:"fixed",bottom:0,left:"50%",transform:"translateX(-50%)",width:"100%",maxWidth:430,background:theme.card+"f4",backdropFilter:"blur(20px)",borderTop:"1px solid "+theme.border,display:"flex",padding:"8px 8px 20px",gap:4}}>
+      {TABS.map(t=>{
+        const isEm=t.id==="emergency",isMeds=t.id==="meds",isDoc=t.id==="doctor",active=tab===t.id;
+        const badge=isMeds?(dueCnt>0?dueCnt:missedCnt>0?missedCnt:0):0;
+        const badgeCol=isMeds&&dueCnt>0?theme.warn:theme.danger;
+        const activeColor=isEm?theme.danger:isDoc?theme.purple:theme.accent;
+        return <button key={t.id} onClick={()=>setTab(t.id)} style={{flex:1,background:active?activeColor+"18":"transparent",border:"none",cursor:"pointer",display:"flex",flexDirection:"column",alignItems:"center",gap:3,padding:"8px 4px",borderRadius:14,position:"relative",transition:"all 0.2s"}}>
+          <span style={{fontSize:20,filter:active?"drop-shadow(0 0 6px "+activeColor+")":"none",transition:"filter 0.2s"}}>{t.icon}</span>
+          <span style={{fontSize:9,fontWeight:active?800:400,color:active?activeColor:theme.muted}}>{t.label}</span>
+          {active&&<div style={{position:"absolute",bottom:4,width:20,height:3,borderRadius:3,background:activeColor,boxShadow:"0 0 8px "+activeColor}}/>}
+          {badge>0&&<div style={{position:"absolute",top:4,right:"10%",minWidth:16,height:16,borderRadius:8,background:badgeCol,display:"flex",alignItems:"center",justifyContent:"center",fontSize:8,fontWeight:900,color:"#000",padding:"0 3px"}}>{badge}</div>}
+          {isEm&&!active&&<div style={{position:"absolute",top:4,right:"12%",width:7,height:7,borderRadius:"50%",background:theme.danger,animation:"pulse 1.5s infinite"}}/>}
+        </button>;
+      })}
+    </div>
+  </div>;
+}
+
+document.getElementById('pb').style.width='100%';
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault();window._dp=e;
+  var b=document.createElement('div');
+  b.style.cssText='position:fixed;bottom:90px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:400px;background:#0a1628;border:2px solid #22d3ee;border-radius:20px;padding:16px;z-index:9999;display:flex;align-items:center;gap:12px;font-family:system-ui;box-shadow:0 0 30px rgba(34,211,238,0.25)';
+  b.innerHTML='<div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#22d3ee,#3b82f6);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">&#127973;</div><div style="flex:1"><b style="color:#e8f4ff;font-size:14px;display:block">Ana Ekrana Ekle</b><span style="color:#4a7099;font-size:11px">MediCare AI uygulamasi</span></div><button onclick="window._dp&&window._dp.prompt();this.closest(\'div\').remove()" style="background:linear-gradient(135deg,#22d3ee,#3b82f6);border:none;border-radius:12px;padding:10px 16px;color:#000;font-weight:900;cursor:pointer;font-size:13px">Kur</button><button onclick="this.closest(\'div\').remove()" style="background:none;border:none;color:#4a7099;font-size:22px;cursor:pointer">&#10005;</button>';
+  document.body.appendChild(b);
+});
+</script>
+
+<script>
+if('serviceWorker' in navigator){
+  const swCode = `
+    self.addEventListener('install', e => { self.skipWaiting(); });
+    self.addEventListener('activate', e => { e.waitUntil(clients.claim()); });
+    self.addEventListener('fetch', e => {
+      e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+    });
+  `;
+  const blob = new Blob([swCode], {type:'application/javascript'});
+  const swUrl = URL.createObjectURL(blob);
+  navigator.serviceWorker.register(swUrl).catch(()=>{});
+}
+</script>
+</body>
+</html>
